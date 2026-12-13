@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arc — A quieter universe for real friends</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#020204',
+            warmCream: '#F7F4EE',
+            electricIndigo: '#6366F1',
+            luminousCyan: '#38BDF8',
+            luminousViolet: '#8B5CF6',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* =========================================================
+       1. DUAL ADAPTIVE LUXURY DESIGN TOKENS
+       ========================================================= */
+    :root {
+      --bg-canvas: #F7F4EE;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-solid: #FFFFFF;
+      --bg-elevated: rgba(241, 236, 226, 0.85);
+      --text-primary: #111114;
+      --text-secondary: #52525B;
+      --text-tertiary: #71717A;
+      --border-hairline: rgba(17, 17, 20, 0.085);
+      --border-strong: rgba(17, 17, 20, 0.16);
+      --specular-top: rgba(255, 255, 255, 0.98);
+      --glass-pill: rgba(247, 244, 238, 0.84);
+      --spotlight-color: rgba(99, 102, 241, 0.11);
+      --shadow-elevated: 0 28px 70px -20px rgba(17, 17, 20, 0.1);
+    }
+
+    html.dark {
+      --bg-canvas: #020204;
+      --bg-surface: rgba(14, 14, 20, 0.72);
+      --bg-surface-solid: #09090D;
+      --bg-elevated: rgba(22, 22, 32, 0.68);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-tertiary: #64748B;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --specular-top: rgba(255, 255, 255, 0.16);
+      --glass-pill: rgba(9, 9, 13, 0.76);
+      --spotlight-color: rgba(99, 102, 241, 0.24);
+      --shadow-elevated: 0 38px 110px -24px rgba(0, 0, 0, 0.94);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s ease;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Film-Grain Noise Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.026;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Top Hairline Scroll-Progress Light Beam */
+    #scrollBeam {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 70;
+      background: linear-gradient(90deg, #6366F1 0%, #38BDF8 50%, #8B5CF6 100%);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+      transition: width 0.08s linear;
+    }
+
+    /* Glassmorphic Surfaces with Crisp Specular Top-Edge Rim */
+    .glass-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 1px 0 0 var(--specular-top), var(--shadow-elevated);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .glass-pill-nav {
+      background-color: var(--glass-pill);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 1px 0 0 var(--specular-top), 0 18px 48px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+    }
+
+    .text-muted { color: var(--text-secondary); }
+    .text-dim { color: var(--text-tertiary); }
+    .border-hairline { border-color: var(--border-hairline); }
+
+    /* =========================================================
+       2. TYPOGRAPHY & CONIC-GRADIENT LIGHT BEAM CTA
+       ========================================================= */
+    .editorial-italic {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      background: linear-gradient(125deg, #38BDF8 0%, #6366F1 52%, #A78BFA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-right: 0.06em;
+    }
+
+    @property --beam-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes spinBeam {
+      to { --beam-angle: 360deg; }
+    }
+
+    .btn-beam-wrap {
+      position: relative;
+      display: inline-flex;
+      padding: 1.5px;
+      border-radius: 9999px;
+      background: conic-gradient(from var(--beam-angle), rgba(99,102,241,0.18) 0deg, #38BDF8 60deg, #6366F1 125deg, #8B5CF6 185deg, rgba(99,102,241,0.15) 250deg, rgba(99,102,241,0.18) 360deg);
+      animation: spinBeam 3.4s linear infinite;
+      box-shadow: 0 0 34px -6px rgba(99, 102, 241, 0.58);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-beam-wrap:hover {
+      box-shadow: 0 0 46px -4px rgba(56, 189, 248, 0.65);
+    }
+
+    .btn-beam-inner {
+      background: linear-gradient(180deg, #161626 0%, #07070D 100%);
+      color: #FFFFFF;
+      border-radius: 9999px;
+    }
+
+    /* =========================================================
+       3. SPOTLIGHT, 3D TILT & MICRO-PHYSICS ANIMATIONS
+       ========================================================= */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(440px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-color), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .story-ring {
+      background: conic-gradient(from 0deg, #6366F1, #38BDF8, #8B5CF6, #6366F1);
+      padding: 2px;
+      border-radius: 9999px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .story-ring:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 22px rgba(99, 102, 241, 0.65);
+    }
+
+    @keyframes radialBurst {
+      0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.95; }
+      70% { transform: translate(-50%, -50%) scale(1.8); opacity: 0.42; }
+      100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+    }
+
+    .upvote-burst {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.95) 0%, rgba(56, 189, 248, 0.55) 45%, rgba(99, 102, 241, 0) 75%);
+      pointer-events: none;
+      animation: radialBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkFly {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; }
+    }
+
+    .burst-spark {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: sparkFly 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes digitRoll {
+      0% { transform: translateY(10px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .digit-roll {
+      display: inline-block;
+      animation: digitRoll 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes springPop {
+      0% { opacity: 0; transform: translateY(12px) scale(0.92); }
+      65% { opacity: 1; transform: translateY(-2px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .spring-pop {
+      animation: springPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes pulseEmerald {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+    }
+
+    .presence-dot {
+      animation: pulseEmerald 2.2s infinite;
+    }
+
+    @keyframes storyProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .story-bar-fill {
+      animation: storyProgress 4.5s linear forwards;
+    }
+
+    /* 3D Perspective Stage Entrance */
+    .stage-perspective {
+      perspective: 2000px;
+    }
+
+    .stage-frame {
+      transform: rotateX(3.5deg);
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stage-frame:hover {
+      transform: rotateX(0deg);
+    }
+
+    /* Blur-to-Sharp Staggered Scroll Reveals */
+    .reveal {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.24); border-radius: 9999px; }
+
+    /* =========================================================
+       4. REDUCE MOTION ACCESSIBILITY OVERRIDE
+       ========================================================= */
+    html.reduce-motion *,
+    html.reduce-motion *::before,
+    html.reduce-motion *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    html.reduce-motion .stage-frame,
+    html.reduce-motion .spotlight-card {
+      transform: none !important;
+    }
+
+    html.reduce-motion .reveal {
+      opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Top Hairline Scroll-Progress Light Beam -->
+  <div id="scrollBeam" aria-hidden="true"></div>
+
+  <!-- Film Grain Texture Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Volumetric Ambient Light Leaks -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+    <div class="absolute -top-52 left-1/2 -translate-x-1/2 w-[880px] h-[460px] rounded-full bg-[#6366F1]/20 blur-[150px]"></div>
+    <div class="absolute top-1/3 -left-40 w-[520px] h-[520px] rounded-full bg-[#38BDF8]/12 blur-[150px]"></div>
+    <div class="absolute bottom-0 -right-40 w-[560px] h-[560px] rounded-full bg-[#8B5CF6]/14 blur-[160px]"></div>
+  </div>
+
+  <!-- =========================================================
+       1. FLOATING GLASS PILL NAVBAR
+       ========================================================= -->
+  <header class="fixed top-4 inset-x-0 z-50 px-3 sm:px-4">
+    <div class="max-w-6xl mx-auto glass-pill-nav rounded-full px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <!-- Custom Inline SVG Arc Ribbon Logo + Wordmark -->
+      <a href="#" onclick="playSound('click')" class="flex items-center gap-2.5 group focus:outline-none shrink-0" aria-label="Arc Home">
+        <svg class="w-8 h-8 drop-shadow-[0_0_12px_rgba(56,189,248,0.55)] transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="arcNavGradA" x1="10" y1="54" x2="54" y2="10" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="52%" stop-color="#6366F1" />
+              <stop offset="100%" stop-color="#8B5CF6" />
+            </linearGradient>
+            <linearGradient id="arcNavGradB" x1="54" y1="50" x2="12" y2="18" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="50%" stop-color="#6366F1" />
+              <stop offset="100%" stop-color="#38BDF8" />
+            </linearGradient>
+          </defs>
+          <path d="M12 52 C17 29, 24 11, 32 9 C40 7, 47 23, 52 52" stroke="url(#arcNavGradA)" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M17 45 C24 35, 37 36, 46 25 C50 20, 46 12, 37 13" stroke="url(#arcNavGradB)" stroke-width="5.2" stroke-linecap="round" />
+          <path d="M25 46 L32 24 L39 46" stroke="url(#arcNavGradA)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
+        </svg>
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-[0.18em]">ARC</span>
+      </a>
+
+      <!-- Smooth-Scroll Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-muted">
+        <a href="#experience" onclick="playSound('click')" class="hover:text-indigo-400 transition-colors">Experience</a>
+        <a href="#craft" onclick="playSound('click')" class="hover:text-indigo-400 transition-colors">Craft</a>
+        <a href="#architecture" onclick="playSound('click')" class="hover:text-indigo-400 transition-colors">Architecture</a>
+        <a href="#platforms" onclick="playSound('click')" class="hover:text-indigo-400 transition-colors">Platforms</a>
+        <a href="#membership" onclick="playSound('click')" class="hover:text-indigo-400 transition-colors">Arc Pro</a>
+      </nav>
+
+      <!-- Tactile Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- ⌘K Command Palette -->
+        <button
+          onclick="openCommandPalette()"
+          title="Command Palette (Ctrl/Cmd + K)"
+          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-mono glass-elevated text-muted hover:text-cyan-400 hover:border-cyan-400/40 transition-all"
+        >
+          <span>⌘K</span>
+        </button>
+
+        <!-- Sound Haptics Toggle -->
+        <button
+          id="soundBtn"
+          onclick="toggleSound()"
+          title="Toggle Subtle Sound Haptics"
+          aria-pressed="true"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-mono glass-elevated text-muted hover:text-cyan-400 transition-all"
+        >
+          <span id="soundIcon">🔊</span>
+          <span class="hidden xl:inline" id="soundLabel">Sound</span>
+        </button>
+
+        <!-- Obsidian / Warm Cream Theme Toggle -->
+        <button
+          id="themeBtn"
+          onclick="toggleTheme()"
+          aria-label="Toggle Obsidian / Warm Cream Theme"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium glass-elevated hover:border-indigo-500/40 transition-all"
+        >
+          <span id="themeIcon">🌙</span>
+          <span id="themeText" class="hidden md:inline">Obsidian</span>
+        </button>
+
+        <!-- Reduce Motion Toggle -->
+        <button
+          id="motionBtn"
+          onclick="toggleReduceMotion()"
+          title="Toggle Reduce Motion"
+          aria-pressed="false"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-mono glass-elevated text-muted hover:text-indigo-400 transition-colors"
+        >
+          <span id="motionDot" class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span class="hidden xl:inline" id="motionLabel">Motion</span>
+        </button>
+
+        <!-- Animated Conic-Beam 'Enter Arc' Button -->
+        <button onclick="openDownloadModal('web')" class="btn-beam-wrap active:scale-95">
+          <span class="btn-beam-inner px-4 py-1.5 text-xs font-semibold">Enter Arc</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-1.5 rounded-full glass-elevated" aria-label="Toggle Menu">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 glass-pill-nav rounded-2xl p-3 space-y-1 text-sm">
+      <a href="#experience" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Experience</a>
+      <a href="#craft" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Craft</a>
+      <a href="#architecture" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Architecture</a>
+      <a href="#platforms" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Platforms</a>
+      <a href="#membership" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Arc Pro</a>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="toggleMobileMenu(); openCommandPalette()" class="px-3 py-2 rounded-xl glass-elevated text-xs font-mono">⌘K Search</button>
+        <button onclick="toggleReduceMotion()" class="px-3 py-2 rounded-xl glass-elevated text-xs font-mono">Motion: <span id="mobileMotionState">On</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- =========================================================
+         2. CINEMATIC HERO + PLAYABLE FLAGSHIP APP STAGE
+         ========================================================= -->
+    <section id="experience" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+      <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Hero Copy -->
+        <div class="text-center max-w-4xl mx-auto space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-elevated text-[11px] font-mono tracking-wider text-muted">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 presence-dot"></span>
+            <span>DRAGON STUDIOS · V1.0 · WEB · DESKTOP · ANDROID</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[74px] tracking-[-0.04em] leading-[1.02]">
+            A quieter universe for <span class="editorial-italic text-[1.12em]">real friends.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed">
+            Zero algorithmic feeds. Just close circles, <strong class="font-medium text-indigo-400">Living Spaces</strong>, <strong class="font-medium text-cyan-400">Space Memory</strong>, and <strong class="font-medium text-violet-400">Shared Projects</strong>—built to feel effortless on every screen.
+          </p>
+
+          <!-- Dual Magnetic CTAs -->
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <button onclick="openDownloadModal('web')" class="magnetic-btn btn-beam-wrap active:scale-95">
+              <span class="btn-beam-inner px-7 py-3.5 text-sm font-semibold flex items-center gap-2">
+                <span>Launch Arc Web</span>
+                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              </span>
+            </button>
+
+            <button
+              onclick="openDownloadModal('android')"
+              class="magnetic-btn px-6 py-3.5 rounded-full text-sm font-semibold glass-surface hover:border-indigo-400/50 transition-all active:scale-95"
+            >
+              Get Android &amp; Desktop
+            </button>
+          </div>
+        </div>
+
+        <!-- =======================================================
+             PLAYABLE FLAGSHIP APP STAGE (DESKTOP + FLOATING ANDROID)
+             ======================================================= -->
+        <div class="mt-16 sm:mt-20 stage-perspective relative">
+          <div class="absolute -inset-3 bg-gradient-to-r from-[#6366F1]/25 via-[#38BDF8]/18 to-[#8B5CF6]/25 rounded-[2.4rem] blur-2xl opacity-80 pointer-events-none"></div>
+
+          <div class="stage-frame relative">
+            <div class="glass-surface rounded-[2rem] overflow-hidden">
+              <!-- Window Chrome -->
+              <div class="px-5 py-3 border-b border-hairline flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/45"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/45"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/45"></span>
+                  <span class="ml-3 text-[11px] font-mono text-dim">arc.app · live interactive stage</span>
+                </div>
+                <div class="flex items-center gap-2 text-[11px] font-mono text-emerald-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 presence-dot"></span>
+                  <span>Supabase Realtime</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left Sidebar: Living Spaces & Online Friends -->
+                <div class="hidden lg:flex lg:col-span-3 flex-col justify-between p-4 border-r border-hairline bg-black/[0.03] dark:bg-white/[0.015]">
+                  <div class="space-y-5">
+                    <div>
+                      <p class="text-[10px] font-mono uppercase tracking-widest text-dim px-2 mb-2">Living Spaces</p>
+                      <div class="space-y-1 text-xs font-medium" id="stageSpaceList">
+                        <button onclick="selectStageSpace('launch-room')" id="ss-launch-room" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-indigo-500/15 text-indigo-400">
+                          <span># launch-room</span>
+                          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                        </button>
+                        <button onclick="selectStageSpace('design-craft')" id="ss-design-craft" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-muted hover:bg-indigo-500/10 transition-colors">
+                          <span># design-craft</span>
+                        </button>
+                        <button onclick="selectStageSpace('astrophotography')" id="ss-astrophotography" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-muted hover:bg-indigo-500/10 transition-colors">
+                          <span># astrophotography</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <p class="text-[10px] font-mono uppercase tracking-widest text-dim px-2 mb-2">Close Circle · 4 Online</p>
+                      <div class="space-y-2 px-1 text-xs">
+                        <div class="flex items-center gap-2.5">
+                          <div class="relative"><div class="w-6 h-6 rounded-full bg-gradient-to-br from-[#6366F1] to-[#38BDF8] text-[9px] font-bold text-white flex items-center justify-center">DS</div><span class="w-2 h-2 rounded-full bg-emerald-400 border border-[#020204] absolute -bottom-0.5 -right-0.5"></span></div>
+                          <span class="font-medium">Founder</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                          <div class="relative"><div class="w-6 h-6 rounded-full bg-violet-600 text-[9px] font-bold text-white flex items-center justify-center">MK</div><span class="w-2 h-2 rounded-full bg-emerald-400 border border-[#020204] absolute -bottom-0.5 -right-0.5"></span></div>
+                          <span class="text-muted">Maya</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                          <div class="relative"><div class="w-6 h-6 rounded-full bg-cyan-600 text-[9px] font-bold text-white flex items-center justify-center">AR</div><span class="w-2 h-2 rounded-full bg-emerald-400 border border-[#020204] absolute -bottom-0.5 -right-0.5"></span></div>
+                          <span class="text-muted">Arjun</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="glass-elevated rounded-xl p-2.5 text-[10px] font-mono text-dim">
+                    <span class="text-cyan-400">✦</span> Press <span class="text-indigo-400">⌘K</span> anywhere
+                  </div>
+                </div>
+
+                <!-- Center: Stories + Creation Card + Live Poll -->
+                <div class="lg:col-span-5 p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-hairline relative">
+                  <!-- Story Viewer Overlay -->
+                  <div id="storyOverlay" class="hidden absolute inset-3 z-30 rounded-2xl bg-[#040407]/95 backdrop-blur-xl border border-indigo-500/40 p-5 flex-col justify-between text-white">
+                    <div>
+                      <div class="w-full h-1 rounded-full bg-white/15 overflow-hidden mb-4">
+                        <div id="storyProgressBar" class="h-full bg-gradient-to-r from-[#38BDF8] to-[#6366F1]"></div>
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                          <div id="storyAvatar" class="w-8 h-8 rounded-full bg-[#6366F1] flex items-center justify-center text-xs font-bold">DS</div>
+                          <div>
+                            <p id="storyAuthor" class="text-xs font-semibold">Founder</p>
+                            <p class="text-[10px] text-zinc-400 font-mono">Just now · Close Circle</p>
+                          </div>
+                        </div>
+                        <button onclick="closeStory()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs">✕</button>
+                      </div>
+                    </div>
+                    <div class="my-5 p-5 rounded-2xl bg-gradient-to-br from-indigo-950/90 via-slate-900 to-cyan-950/80 border border-white/10 text-center">
+                      <p id="storyText" class="font-display font-bold text-base"></p>
+                    </div>
+                    <div class="flex justify-between items-center text-[11px] text-zinc-400 font-mono">
+                      <span>24h Moment</span>
+                      <span class="text-cyan-400">Following-Only</span>
+                    </div>
+                  </div>
+
+                  <!-- Circular Friend Stories -->
+                  <div class="flex items-center gap-3.5 overflow-x-auto pb-3.5 mb-4 border-b border-hairline">
+                    <button onclick="openStory('DS', 'Founder', 'Arc v1.0 is live across Web, Desktop & Android 🚀')" class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
+                      <div class="story-ring"><div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] to-[#38BDF8] flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">DS</div></div>
+                      <span class="text-[10px] font-medium">Founder</span>
+                    </button>
+                    <button onclick="openStory('MK', 'Maya', 'Stacked 48 frames of the Orion Nebula on a 50mm lens 🔭✨')" class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
+                      <div class="story-ring"><div class="w-11 h-11 rounded-full bg-gradient-to-br from-violet-600 to-indigo-500 flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">MK</div></div>
+                      <span class="text-[10px] text-muted">Maya</span>
+                    </button>
+                    <button onclick="openStory('AR', 'Arjun', 'New GLSL orbital shader hitting a locked 120fps 🎮')" class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
+                      <div class="story-ring"><div class="w-11 h-11 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">AR</div></div>
+                      <span class="text-[10px] text-muted">Arjun</span>
+                    </button>
+                    <button onclick="openStory('ZO', 'Zoe', 'Late-night synth session in #music-lab 🎧')" class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
+                      <div class="story-ring"><div class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">ZO</div></div>
+                      <span class="text-[10px] text-muted">Zoe</span>
+                    </button>
+                  </div>
+
+                  <!-- Creation Card -->
+                  <div class="glass-elevated rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-[#6366F1] to-[#38BDF8] flex items-center justify-center text-white text-[10px] font-bold">DS</div>
+                        <div>
+                          <span class="text-xs font-semibold">Dragon Studios</span>
+                          <p class="text-[10px] text-dim font-mono">@founder · 2m ago</p>
+                        </div>
+                      </div>
+                      <span class="text-[10px] font-mono text-cyan-400">Double-tap ✦</span>
+                    </div>
+
+                    <div
+                      id="creationVisual"
+                      ondblclick="triggerBurst(event, 'creationVisual', 'heroBurstLayer', 'heroUpvoteNum')"
+                      class="relative h-32 rounded-xl overflow-hidden cursor-pointer select-none border border-hairline bg-gradient-to-br from-[#080D22] via-[#121134] to-[#061D2E] flex flex-col items-center justify-center p-4 text-center"
+                    >
+                      <div id="heroBurstLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+                      <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_50%_0%,#38BDF8,transparent_60%)]"></div>
+                      <span class="relative z-10 text-[10px] font-mono uppercase tracking-widest text-cyan-400 mb-1">Following-Only Feed</span>
+                      <p class="relative z-10 font-display font-bold text-sm sm:text-base text-white">Arc v1.0 Obsidian &amp; Micro-Physics</p>
+                      <p class="relative z-10 text-[10px] text-slate-300/80 mt-0.5">Double-click for radial shockwave + glass chime</p>
+                    </div>
+
+                    <!-- Interactive Poll -->
+                    <div id="heroPoll" class="space-y-1.5"></div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-hairline text-xs">
+                      <button
+                        onclick="triggerBurst(event, 'creationVisual', 'heroBurstLayer', 'heroUpvoteNum', true)"
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-400 font-semibold transition-all active:scale-95"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+                        <span id="heroUpvoteNum">248</span>
+                      </button>
+                      <span class="text-[10px] text-dim font-mono">Preserved in Space Memory</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Live Realtime Chat -->
+                <div class="lg:col-span-4 p-4 sm:p-5 flex flex-col justify-between bg-black/[0.025] dark:bg-white/[0.015]">
+                  <div>
+                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-hairline">
+                      <div class="flex items-center gap-1.5">
+                        <span class="font-mono text-indigo-400 font-bold">#</span>
+                        <span id="stageChatTitle" class="font-display font-bold text-sm">launch-room</span>
+                      </div>
+                      <span class="text-[10px] font-mono text-emerald-400">● Live</span>
+                    </div>
+
+                    <div id="heroChatList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+                  </div>
+
+                  <form onsubmit="sendHeroChat(event)" class="mt-4 pt-3 border-t border-hairline flex items-center gap-2">
+                    <input
+                      id="heroChatInput"
+                      type="text"
+                      placeholder="Send a live message..."
+                      class="flex-1 px-3 py-2 rounded-xl text-xs glass-elevated focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    />
+                    <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90 transition-all active:scale-95">
+                      Send
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Overlapping Floating Android Phone Mockup -->
+            <div class="hidden xl:block absolute -bottom-9 -right-5 w-60 glass-surface rounded-[1.9rem] p-3.5 border border-indigo-400/30 shadow-2xl">
+              <div class="w-12 h-1 rounded-full bg-zinc-500/40 mx-auto mb-3"></div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-dim mb-2">
+                <span>Arc Android</span>
+                <span class="text-emerald-400">● 120Hz</span>
+              </div>
+              <div class="glass-elevated rounded-xl p-2.5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-5 h-5 rounded-full bg-gradient-to-br from-[#6366F1] to-[#38BDF8] text-[9px] text-white font-bold flex items-center justify-center">DS</span>
+                    <span class="text-[11px] font-semibold">Contribution</span>
+                  </div>
+                  <span class="text-[9px] font-mono text-cyan-400">Synced</span>
+                </div>
+                <p class="text-[10px] text-muted">2D Space Game · 75% Shipped</p>
+                <div class="w-full h-1.5 rounded-full bg-black/20 dark:bg-white/10 overflow-hidden">
+                  <div class="w-3/4 h-full rounded-full bg-gradient-to-r from-[#6366F1] to-[#38BDF8]"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. "FEEL THE CRAFT" — INTERACTIVE SENSORY PLAYGROUND
+         ========================================================= -->
+    <section id="craft" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400">Feel the Craft</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] mt-2 mb-4">
+          Tactile polish you can <span class="editorial-italic text-[1.1em]">touch.</span>
+        </h2>
+        <p class="text-muted text-sm sm:text-base">Don't just read about Arc's craft—physically test our micro-physics, dual-surface themes, and zero-noise signal right here.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Sensory Card 1: Double-Tap Physics Pad -->
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] font-mono text-indigo-400">01 · MICRO-PHYSICS</span>
+              <span class="text-xs font-mono text-cyan-400">▲ <span id="padUpvoteNum">108</span></span>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-1">Double-Tap Physics</h3>
+            <p class="text-xs text-muted mb-4">Tap or double-tap the pad to feel the Indigo shockwave, particle sparks, and synthesized glass chime.</p>
+
+            <div
+              id="sensoryPad"
+              onclick="triggerBurst(event, 'sensoryPad', 'padBurstLayer', 'padUpvoteNum')"
+              class="relative h-32 rounded-2xl glass-elevated border border-indigo-500/25 cursor-pointer select-none overflow-hidden flex flex-col items-center justify-center text-center hover:border-indigo-400/60 transition-colors"
+            >
+              <div id="padBurstLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+              <span class="relative z-10 text-xl mb-1">✦</span>
+              <span class="relative z-10 text-xs font-mono text-muted">Tap anywhere on pad</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sensory Card 2: Dual-Surface Craft -->
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] font-mono text-cyan-400">02 · DUAL-SURFACE</span>
+              <span id="craftThemeBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400">Obsidian</span>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-1">Dual-Surface Craft</h3>
+            <p class="text-xs text-muted mb-4">Switch instantly between Pure Black Obsidian for night focus and Warm Cream Editorial for daylight clarity.</p>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="setTheme(true)" class="p-3.5 rounded-2xl bg-[#050508] text-white border border-white/15 hover:border-indigo-400 text-left transition-all">
+                <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#6366F1] to-[#38BDF8] mb-2"></div>
+                <p class="text-xs font-semibold">Obsidian</p>
+                <p class="text-[10px] font-mono text-zinc-400">#020204</p>
+              </button>
+              <button onclick="setTheme(false)" class="p-3.5 rounded-2xl bg-[#F7F4EE] text-[#111114] border border-black/15 hover:border-indigo-500 text-left transition-all">
+                <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#6366F1] to-[#38BDF8] mb-2"></div>
+                <p class="text-xs font-semibold">Warm Cream</p>
+                <p class="text-[10px] font-mono text-zinc-500">#F7F4EE</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sensory Card 3: Zero-Noise Signal -->
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] font-mono text-violet-400">03 · SIGNAL CLARITY</span>
+              <button onclick="toggleSignalMode()" id="signalToggleBtn" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 hover:opacity-80">Arc Signal</button>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-1">Zero-Noise Signal</h3>
+            <p class="text-xs text-muted mb-4">Compare cluttered algorithmic feeds against Arc's calm, chronological Following-Only stream.</p>
+
+            <div id="signalPreview" class="h-32 rounded-2xl glass-elevated p-3 flex flex-col justify-center gap-2 overflow-hidden transition-all"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. 4-PILLAR BENTO ARCHITECTURE GRID
+         ========================================================= -->
+    <section id="architecture" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-xs font-mono uppercase tracking-[0.22em] text-indigo-400">Architecture</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] mt-2 mb-4">
+          Engineered for <span class="editorial-italic text-[1.1em]">depth,</span> not noise.
+        </h2>
+        <p class="text-muted text-sm sm:text-base">Every surface inside Arc turns casual hangouts into preserved knowledge and shipped creations.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- CARD 1: Living Spaces (Channels + Expandable Reply Threads + Pinned Files Drawer) -->
+        <div class="lg:col-span-7 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-display font-bold text-xl">Living Spaces</h3>
+                <p class="text-xs text-muted mt-0.5">Topic channels with expandable threads &amp; pinned files</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1 p-1 rounded-xl glass-elevated text-xs font-mono">
+                  <button onclick="switchChannel('general')" id="ch-general" class="px-2.5 py-1 rounded-lg bg-[#6366F1] text-white">#general</button>
+                  <button onclick="switchChannel('design-crit')" id="ch-design-crit" class="px-2.5 py-1 rounded-lg text-muted">#design-crit</button>
+                </div>
+                <button onclick="togglePinnedDrawer()" class="px-2.5 py-1.5 rounded-xl glass-elevated text-[11px] font-mono text-cyan-400 hover:border-cyan-400/50 transition-colors">
+                  📌 Files
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible Pinned Files Drawer -->
+            <div id="pinnedDrawer" class="hidden mb-3 p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-xs space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] font-mono text-cyan-400">
+                <span>PINNED CHANNEL FILES</span>
+                <button onclick="togglePinnedDrawer()">✕</button>
+              </div>
+              <div class="flex items-center justify-between"><span>📄 arc_design_tokens_v1.fig</span><span class="font-mono text-[10px] text-dim">4.2 MB</span></div>
+              <div class="flex items-center justify-between"><span>📄 supabase_rls_schema.sql</span><span class="font-mono text-[10px] text-dim">18 KB</span></div>
+            </div>
+
+            <div id="channelFeed" class="space-y-3"></div>
+          </div>
+
+          <div class="relative z-10 mt-5 pt-3 border-t border-hairline flex items-center justify-between text-[11px] font-mono text-dim">
+            <span>Click reply count to expand thread</span>
+            <span class="text-emerald-400">● Realtime Presence</span>
+          </div>
+        </div>
+
+        <!-- CARD 2: Shared Projects (Milestones + Kanban Board) -->
+        <div class="lg:col-span-5 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-display font-bold text-xl">Shared Projects</h3>
+                <p class="text-xs text-muted mt-0.5">Weekend 2D Space Game</p>
+              </div>
+              <div class="flex items-center gap-1 p-1 rounded-xl glass-elevated text-[11px] font-mono">
+                <button onclick="setProjectView('milestones')" id="view-milestones" class="px-2.5 py-1 rounded-lg bg-[#6366F1] text-white">Milestones</button>
+                <button onclick="setProjectView('kanban')" id="view-kanban" class="px-2.5 py-1 rounded-lg text-muted">Kanban</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-mono mb-1.5">
+              <span class="text-muted">Shipped Progress</span>
+              <span id="projPct" class="text-cyan-400 font-semibold">50%</span>
+            </div>
+            <div class="w-full h-2 rounded-full glass-elevated overflow-hidden mb-5">
+              <div id="projBar" class="h-full rounded-full bg-gradient-to-r from-[#6366F1] via-[#38BDF8] to-violet-500 transition-all duration-500 ease-out" style="width: 50%"></div>
+            </div>
+
+            <div id="projectContainer"></div>
+          </div>
+
+          <p id="projectHint" class="relative z-10 mt-4 pt-3 border-t border-hairline text-[11px] font-mono text-dim">Click any task to toggle completion</p>
+        </div>
+
+        <!-- CARD 3: Space Memory (Live Search + Clickable [[Backlinks]]) -->
+        <div class="lg:col-span-6 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-display font-bold text-xl">Space Memory</h3>
+                <p class="text-xs text-muted mt-0.5">Permanent knowledge archive with clickable <span class="font-mono text-cyan-400">[[backlinks]]</span></p>
+              </div>
+              <button onclick="openCommandPalette()" class="px-2.5 py-1 rounded-lg glass-elevated text-[11px] font-mono text-dim hover:text-cyan-400">⌘K</button>
+            </div>
+
+            <div class="relative mb-4">
+              <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-dim" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+              </svg>
+              <input
+                id="memoryQuery"
+                type="text"
+                oninput="renderMemory()"
+                placeholder="Search guides, snippets, or click a [[backlink]]..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs glass-elevated focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              />
+            </div>
+
+            <div id="memoryResults" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- CARD 4: Arc AI Companion (Personality Selector + Curiosity Drop) -->
+        <div class="lg:col-span-6 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-display font-bold text-xl">Arc AI Companion</h3>
+                <p class="text-xs text-muted mt-0.5">Choose your companion's voice for daily Curiosity Drops</p>
+              </div>
+              <span class="text-cyan-400 text-lg">✦</span>
+            </div>
+
+            <!-- Personality Selector Pills -->
+            <div class="flex flex-wrap gap-2 mb-4" id="personalityPills"></div>
+
+            <!-- Dynamic Curiosity Drop Card -->
+            <div class="glass-elevated rounded-2xl p-4 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span id="dropPersonaTag" class="text-[10px] font-mono uppercase tracking-wider text-cyan-400">Curious Explorer</span>
+                <span class="text-[10px] font-mono text-dim">Astrophotography</span>
+              </div>
+              <h4 id="dropHeadline" class="font-display font-bold text-base"></h4>
+              <p id="dropSummary" class="text-xs text-muted leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-4 pt-3 border-t border-hairline flex items-center justify-between">
+            <span class="text-[11px] font-mono text-dim">Interest-driven · Zero spam</span>
+            <button
+              onclick="turnIntoProjectToast()"
+              class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90 transition-all active:scale-95"
+            >
+              ✦ Turn into Project
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. CROSS-PLATFORM PRECISION
+         ========================================================= -->
+    <section id="platforms" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400">Cross-Platform Precision</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] mt-2 mb-4">
+          One Backend. <span class="editorial-italic text-[1.1em]">Every</span> Screen.
+        </h2>
+        <p class="text-muted text-sm sm:text-base">Engineered natively for Web, Desktop, and Android—synced in milliseconds via Supabase.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-7 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400 font-mono text-xs font-semibold">WEB</div>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400">Next.js · Vercel</span>
+            </div>
+            <h3 class="font-display font-bold text-xl mb-2">Arc for Web</h3>
+            <p class="text-sm text-muted leading-relaxed mb-6">Instant App Router web client with Google &amp; Microsoft OAuth, full theme adaptation, and zero install friction.</p>
+          </div>
+          <a href="https://arc-delta-ten.vercel.app" target="_blank" rel="noopener noreferrer" onclick="playSound('chime')" class="relative z-10 block text-center w-full py-3 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90 transition-all">
+            Launch Web App →
+          </a>
+        </div>
+
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-7 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-400 font-mono text-xs font-semibold">APP</div>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-400">Windows .exe</span>
+            </div>
+            <h3 class="font-display font-bold text-xl mb-2">Arc for Desktop</h3>
+            <p class="text-sm text-muted leading-relaxed mb-6">Native Windows desktop app with instant startup, Pure Black frame, and global <span class="font-mono text-xs">⌘K</span> search. macOS &amp; Linux coming soon.</p>
+          </div>
+          <button onclick="openDownloadModal('desktop')" class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-violet-400/50 transition-colors">
+            Download Desktop
+          </button>
+        </div>
+
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-7 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-400 font-mono text-xs font-semibold">APK</div>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400">Kotlin Native</span>
+            </div>
+            <h3 class="font-display font-bold text-xl mb-2">Arc for Android</h3>
+            <p class="text-sm text-muted leading-relaxed mb-6">Pure Kotlin &amp; Jetpack Compose architecture engineered for 120Hz fluidity, spring-physics chat, and effortless circles.</p>
+          </div>
+          <button onclick="openDownloadModal('android')" class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-cyan-400/50 transition-colors">
+            Join Android Beta
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. MEMBERSHIP (FREE FOREVER VS ARC PRO + SPACE BOOSTS)
+         ========================================================= -->
+    <section id="membership" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-mono uppercase tracking-[0.22em] text-indigo-400">Membership</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] mt-2 mb-4">
+          Free for friends. <span class="editorial-italic text-[1.1em]">Optional</span> craft.
+        </h2>
+        <p class="text-muted text-sm sm:text-base">Core chatting, Following feeds, and Living Spaces stay free forever—no paywalls between you and your circle.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+        <div class="spotlight-card glass-surface rounded-3xl p-8 flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-mono uppercase tracking-wider text-muted">Arc Core</span>
+              <span class="text-xs font-mono px-2.5 py-1 rounded-full glass-elevated">Free Forever</span>
+            </div>
+            <div class="flex items-baseline gap-1 mb-6">
+              <span class="font-display font-extrabold text-4xl">$0</span>
+              <span class="text-xs text-dim font-mono">/ month</span>
+            </div>
+            <ul class="space-y-3 text-sm text-muted mb-8">
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Following-Only Feed &amp; 24h Stories</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Unlimited 1-on-1 DMs &amp; Living Spaces</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Up to 3 active Shared Projects per Space</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Daily Arc AI Curiosity Drops</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Web, Desktop &amp; Android sync</li>
+            </ul>
+          </div>
+          <button onclick="openDownloadModal('web')" class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-indigo-400/50 transition-colors">
+            Start Free on Arc
+          </button>
+        </div>
+
+        <div class="spotlight-card glass-surface rounded-3xl p-8 border-indigo-500/35 flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Arc Pro</span>
+              <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-400">Power Craft</span>
+            </div>
+            <div class="flex items-baseline gap-1 mb-6">
+              <span class="font-display font-extrabold text-4xl">$3.99</span>
+              <span class="text-xs text-dim font-mono">/ month</span>
+            </div>
+            <ul class="space-y-3 text-sm text-muted mb-8">
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Everything in Arc Core, forever</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> HD video uploads &amp; larger project files</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Unlimited Space Memory &amp; Shared Projects</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Unlimited <span class="font-mono text-xs">@arc</span> AI Companion prompts</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Custom profile flair, animated rings &amp; badge</li>
+            </ul>
+          </div>
+          <button onclick="playSound('chime'); showToast('Arc Pro launches in v1.5 — enjoy everything free in v1.0!')" class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#6366F1] to-[#38BDF8] hover:opacity-95 transition-opacity">
+            Coming in v1.5
+          </button>
+        </div>
+      </div>
+
+      <!-- Space Boosts Callout -->
+      <div class="mt-6 glass-surface rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 reveal">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-400">⚡</div>
+          <div>
+            <p class="font-display font-bold text-sm">Space Boosts — Group-Funded Upgrades</p>
+            <p class="text-xs text-muted">Pool together with friends to unlock custom vanity invite links, HD Space audio, and AI thread recaps for your entire Living Space.</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-mono px-3 py-1 rounded-full glass-elevated text-cyan-400 shrink-0">Launching v1.5</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. DRAGON STUDIOS FOUNDER'S MANIFESTO
+         ========================================================= -->
+    <section id="manifesto" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+      <div class="glass-surface rounded-[2rem] p-8 sm:p-12 relative overflow-hidden reveal">
+        <div class="flex flex-col sm:flex-row gap-6 sm:gap-8">
+          <div class="hidden sm:block w-1 shrink-0 rounded-full bg-gradient-to-b from-[#38BDF8] via-[#6366F1] to-[#8B5CF6] shadow-[0_0_24px_rgba(99,102,241,0.75)]"></div>
+
+          <div class="space-y-5">
+            <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full glass-elevated text-[11px] font-mono uppercase tracking-widest text-indigo-400">
+              <span>🐉</span>
+              <span>Dragon Studios · Founder’s Manifesto</span>
+            </div>
+
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight tracking-[-0.03em]">
+              Social media stopped feeling like hanging out with friends. So we built a <span class="editorial-italic text-[1.12em]">quieter</span> home.
+            </h2>
+
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Modern feeds are engineered to keep you scrolling past strangers. At <strong class="text-indigo-400 font-semibold">Dragon Studios</strong>, we built <strong class="text-cyan-400 font-semibold">Arc</strong> with relentless determination across Web, Desktop, and Android—so close circles can talk in real time, preserve their best ideas in Space Memory, and ship Shared Projects together without algorithmic noise or vanity metrics.
+            </p>
+
+            <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="font-serif italic text-2xl text-indigo-400">Founder, Dragon Studios &amp; Arc</p>
+                <p class="text-[11px] font-mono text-dim">Driven by curiosity · Always shipping, never settling</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl glass-elevated text-xs font-mono text-muted">v1.0 · 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       8. CINEMATIC FOOTER WITH GLOWING ARC WATERMARK
+       ========================================================= -->
+  <footer class="relative z-10 border-t border-hairline pt-14 pb-10 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 52 C17 29, 24 11, 32 9 C40 7, 47 23, 52 52" stroke="url(#arcNavGradA)" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M17 45 C24 35, 37 36, 46 25 C50 20, 46 12, 37 13" stroke="url(#arcNavGradB)" stroke-width="5.2" stroke-linecap="round" />
+          </svg>
+          <span class="font-display font-extrabold text-lg tracking-[0.18em]">ARC</span>
+          <span class="text-xs text-dim font-mono">by Dragon Studios</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-muted">
+          <button onclick="openCommandPalette()" class="hover:text-cyan-400 transition-colors font-mono">⌘K Palette</button>
+          <button onclick="openLegalModal('privacy')" class="hover:text-indigo-400 transition-colors">Privacy Policy</button>
+          <button onclick="openLegalModal('terms')" class="hover:text-indigo-400 transition-colors">Terms</button>
+          <button onclick="openLegalModal('delete')" class="hover:text-rose-400 transition-colors">Delete Account</button>
+        </div>
+      </div>
+
+      <!-- Oversized Subtle Glowing ARC Watermark -->
+      <div class="select-none pointer-events-none text-center my-2 relative">
+        <span class="font-display font-extrabold text-[23vw] sm:text-[170px] leading-none tracking-[0.22em] text-black/[0.035] dark:text-white/[0.03] drop-shadow-[0_0_40px_rgba(99,102,241,0.18)]">ARC</span>
+      </div>
+
+      <p class="text-center text-xs text-dim font-mono mt-4">© 2026 Dragon Studios. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl glass-surface border border-indigo-500/40 text-xs font-medium shadow-2xl">
+    <span class="text-cyan-400">✦</span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- =========================================================
+       ⌘K GLOBAL COMMAND PALETTE MODAL
+       ========================================================= -->
+  <div id="cmdModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 p-4 bg-black/75 backdrop-blur-md" onclick="if(event.target===this) closeModal('cmdModal')">
+    <div class="w-full max-w-lg glass-surface rounded-3xl overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-hairline">
+        <svg class="w-4 h-4 text-dim shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" /></svg>
+        <input id="cmdInput" type="text" oninput="renderCommands()" placeholder="Jump to section, search Space Memory, or run action..." class="flex-1 bg-transparent text-sm focus:outline-none" />
+        <span class="text-[10px] font-mono px-2 py-0.5 rounded glass-elevated text-dim">ESC</span>
+      </div>
+      <div id="cmdList" class="p-2 max-h-80 overflow-y-auto space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TABBED DOWNLOAD / EARLY ACCESS MODAL
+       ========================================================= -->
+  <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md" onclick="if(event.target===this) closeModal('downloadModal')">
+    <div class="w-full max-w-md glass-surface rounded-3xl p-6 relative">
+      <button onclick="closeModal('downloadModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full glass-elevated flex items-center justify-center text-xs hover:text-indigo-400" aria-label="Close">✕</button>
+      <h3 class="font-display font-bold text-lg mb-4">Get Arc v1.0</h3>
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl glass-elevated text-xs font-mono mb-5">
+        <button onclick="switchDownloadTab('web')" id="tab-web" class="py-1.5 rounded-lg bg-[#6366F1] text-white">Web</button>
+        <button onclick="switchDownloadTab('desktop')" id="tab-desktop" class="py-1.5 rounded-lg text-muted">Desktop</button>
+        <button onclick="switchDownloadTab('android')" id="tab-android" class="py-1.5 rounded-lg text-muted">Android</button>
+      </div>
+      <div id="downloadTabBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TABBED LEGAL & SAFETY MODAL
+       ========================================================= -->
+  <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md" onclick="if(event.target===this) closeModal('legalModal')">
+    <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto glass-surface rounded-3xl p-6 sm:p-8 relative">
+      <button onclick="closeModal('legalModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full glass-elevated flex items-center justify-center text-xs hover:text-indigo-400" aria-label="Close">✕</button>
+      <div class="flex gap-2 mb-6 text-xs font-mono">
+        <button onclick="openLegalModal('privacy')" id="leg-privacy" class="px-3 py-1.5 rounded-xl glass-elevated">Privacy</button>
+        <button onclick="openLegalModal('terms')" id="leg-terms" class="px-3 py-1.5 rounded-xl glass-elevated">Terms</button>
+        <button onclick="openLegalModal('delete')" id="leg-delete" class="px-3 py-1.5 rounded-xl glass-elevated">Delete Account</button>
+      </div>
+      <div id="legalModalBody" class="space-y-4 text-sm leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE APPLICATION LOGIC & WEB AUDIO SYNTHESIS
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. WEB AUDIO API SYNTHESIZED MICRO-SOUNDS (TACTILE HAPTICS)
+       --------------------------------------------------------- */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playSound(type = 'click') {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.045);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } else if (type === 'tick') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.05);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'chime') {
+          // Warm glass chord chime
+          [523.25, 659.25, 987.77].forEach((freq, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq, now + i * 0.02);
+            g.gain.setValueAtTime(0.035, now + i * 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 0.35 + i * 0.03);
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.start(now + i * 0.02);
+            o.stop(now + 0.4);
+          });
+        }
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundBtn').setAttribute('aria-pressed', String(soundEnabled));
+      if (soundEnabled) playSound('tick');
+    }
+
+    /* ---------------------------------------------------------
+       2. THEME, REDUCE MOTION, SCROLL BEAM & TOAST
+       --------------------------------------------------------- */
+    let isDark = true;
+    let reduceMotion = false;
+
+    function setTheme(dark) {
+      isDark = dark;
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
+      document.getElementById('themeText').textContent = isDark ? 'Obsidian' : 'Warm Cream';
+      const badge = document.getElementById('craftThemeBadge');
+      if (badge) badge.textContent = isDark ? 'Obsidian' : 'Warm Cream';
+      playSound('tick');
+    }
+
+    function toggleTheme() {
+      setTheme(!isDark);
+    }
+
+    function toggleReduceMotion() {
+      reduceMotion = !reduceMotion;
+      document.documentElement.classList.toggle('reduce-motion', reduceMotion);
+      document.getElementById('motionDot').className = reduceMotion
+        ? 'w-1.5 h-1.5 rounded-full bg-zinc-500'
+        : 'w-1.5 h-1.5 rounded-full bg-cyan-400';
+      document.getElementById('motionLabel').textContent = reduceMotion ? 'Static' : 'Motion';
+      document.getElementById('mobileMotionState').textContent = reduceMotion ? 'Off' : 'On';
+      document.getElementById('motionBtn').setAttribute('aria-pressed', String(reduceMotion));
+      playSound('tick');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+      playSound('click');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex', 'spring-pop');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex', 'spring-pop');
+      }, 3000);
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scrollBeam').style.width = `${pct}%`;
+    });
+
+    /* ---------------------------------------------------------
+       3. VOLUMETRIC ARC HORIZON CANVAS + MAGNETIC CTA
+       --------------------------------------------------------- */
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+    let dust = [];
+    let arcAngle = 0;
+    let parallaxX = 0, parallaxY = 0;
+    let targetPX = 0, targetPY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      if (reduceMotion) return;
+      targetPX = (e.clientX / window.innerWidth - 0.5) * 30;
+      targetPY = (e.clientY / window.innerHeight - 0.5) * 18;
+    });
+
+    function resizeCanvas() {
+      const parent = canvas.parentElement;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = parent.clientWidth * dpr;
+      canvas.height = parent.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dust = Array.from({ length: 80 }, () => ({
+        x: Math.random() * parent.clientWidth,
+        y: Math.random() * parent.clientHeight,
+        r: Math.random() * 1.4 + 0.35,
+        a: Math.random() * 0.55 + 0.12,
+        vy: Math.random() * 0.12 + 0.03,
+        depth: Math.random() * 0.8 + 0.2,
+      }));
+    }
+
+    function drawSpaceCanvas() {
+      const w = canvas.parentElement.clientWidth;
+      const h = canvas.parentElement.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      if (!reduceMotion) {
+        parallaxX += (targetPX - parallaxX) * 0.05;
+        parallaxY += (targetPY - parallaxY) * 0.05;
+        arcAngle += 0.004;
+      }
+
+      const dustRGB = isDark ? '226, 232, 240' : '99, 102, 241';
+      dust.forEach((p) => {
+        if (!reduceMotion) {
+          p.y -= p.vy;
+          if (p.y < -5) p.y = h + 5;
+        }
+        const dx = p.x + parallaxX * p.depth;
+        const dy = p.y + parallaxY * p.depth;
+        ctx.beginPath();
+        ctx.arc(dx, dy, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${dustRGB}, ${isDark ? p.a : p.a * 0.3})`;
+        ctx.fill();
+      });
+
+      // Volumetric Curved Light Eclipse ("Arc Horizon")
+      const cx = w / 2 + parallaxX * 0.4;
+      const cy = h * 0.88 + parallaxY * 0.4;
+      const rx = Math.min(w * 0.66, 760);
+      const ry = rx * 0.54;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, Math.PI * 1.12, Math.PI * 1.88);
+      const grad = ctx.createLinearGradient(cx - rx, cy, cx + rx, cy);
+      grad.addColorStop(0, 'rgba(99, 102, 241, 0)');
+      grad.addColorStop(0.3, 'rgba(99, 102, 241, 0.38)');
+      grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.72)');
+      grad.addColorStop(0.7, 'rgba(139, 92, 246, 0.38)');
+      grad.addColorStop(1, 'rgba(139, 92, 246, 0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Orbiting Luminous Pulse
+      const theta = Math.PI * 1.15 + ((Math.sin(arcAngle) + 1) / 2) * (Math.PI * 0.7);
+      const px = cx + Math.cos(theta) * rx;
+      const py = cy + Math.sin(theta) * ry;
+      const glow = ctx.createRadialGradient(px, py, 0, px, py, 30);
+      glow.addColorStop(0, 'rgba(56, 189, 248, 0.92)');
+      glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(px, py, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      requestAnimationFrame(drawSpaceCanvas);
+    }
+
+    // Magnetic Pull on Primary CTAs
+    document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        if (reduceMotion) return;
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.16;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.16;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    /* ---------------------------------------------------------
+       4. HERO PLAYABLE STAGE & DOUBLE-TAP BURST PHYSICS
+       --------------------------------------------------------- */
+    let storyTimer = null;
+    function openStory(initials, author, text) {
+      playSound('click');
+      const overlay = document.getElementById('storyOverlay');
+      document.getElementById('storyAvatar').textContent = initials;
+      document.getElementById('storyAuthor').textContent = author;
+      document.getElementById('storyText').textContent = text;
+      const bar = document.getElementById('storyProgressBar');
+      bar.classList.remove('story-bar-fill');
+      void bar.offsetWidth;
+      bar.classList.add('story-bar-fill');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      clearTimeout(storyTimer);
+      storyTimer = setTimeout(closeStory, 4500);
+    }
+
+    function closeStory() {
+      const overlay = document.getElementById('storyOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      clearTimeout(storyTimer);
+    }
+
+    function triggerBurst(e, boxId, layerId, counterId, centered = false) {
+      playSound('chime');
+      const numEl = document.getElementById(counterId);
+      numEl.textContent = Number(numEl.textContent) + 1;
+      numEl.classList.remove('digit-roll');
+      void numEl.offsetWidth;
+      numEl.classList.add('digit-roll');
+
+      const box = document.getElementById(boxId);
+      const layer = document.getElementById(layerId);
+      const rect = box.getBoundingClientRect();
+      const x = centered ? rect.width / 2 : e.clientX - rect.left;
+      const y = centered ? rect.height / 2 : e.clientY - rect.top;
+
+      const burst = document.createElement('div');
+      burst.className = 'upvote-burst';
+      burst.style.left = `${x}px`;
+      burst.style.top = `${y}px`;
+      layer.appendChild(burst);
+      setTimeout(() => burst.remove(), 680);
+
+      // Particle sparks
+      const colors = ['#6366F1', '#38BDF8', '#A78BFA', '#FFFFFF'];
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'burst-spark';
+        const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
+        const dist = 36 + Math.random() * 28;
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        spark.style.backgroundColor = colors[i % colors.length];
+        spark.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        layer.appendChild(spark);
+        setTimeout(() => spark.remove(), 620);
+      }
+    }
+
+    const heroPollItems = [
+      { label: '💬 Living Spaces & Realtime Chat', votes: 54 },
+      { label: '🚀 Shared Projects & Kanban', votes: 43 },
+      { label: '🧠 Space Memory Knowledge Base', votes: 31 },
+    ];
+    let heroVoted = null;
+
+    function renderHeroPoll() {
+      const total = heroPollItems.reduce((a, b) => a + b.votes, 0);
+      document.getElementById('heroPoll').innerHTML = heroPollItems
+        .map((item, i) => {
+          const pct = Math.round((item.votes / total) * 100);
+          const active = heroVoted === i;
+          return `
+            <button onclick="voteHeroPoll(${i})" class="w-full relative overflow-hidden rounded-xl border ${active ? 'border-indigo-400' : 'border-hairline'} px-3 py-1.5 text-left text-[11px] transition-colors hover:border-indigo-400/60">
+              <div class="absolute inset-y-0 left-0 ${active ? 'bg-indigo-500/30' : 'bg-indigo-500/15'} transition-all duration-500 ease-out" style="width: ${heroVoted !== null ? pct : 0}%"></div>
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="font-medium">${item.label}</span>
+                <span class="font-mono text-[10px] ${active ? 'text-cyan-400' : 'text-dim'}">${heroVoted !== null ? pct + '%' : ''}</span>
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function voteHeroPoll(idx) {
+      playSound('tick');
+      if (heroVoted !== null) heroPollItems[heroVoted].votes--;
+      heroVoted = idx;
+      heroPollItems[idx].votes++;
+      renderHeroPoll();
+    }
+
+    // Stage Sidebar Space Switcher & Chat
+    const stageChats = {
+      'launch-room': [
+        { initials: 'MK', color: 'bg-violet-600/80', name: 'Maya', time: '9:52 PM', text: 'Warm Cream light mode feels like an editorial magazine 🔥', rx: [['🔥', 6], ['✦', 4]] },
+        { initials: 'AR', color: 'bg-cyan-600/80', name: 'Arjun', time: '9:54 PM', text: 'Sub-50ms Supabase Realtime is locked in across Android & Web.', rx: [['⚡', 5]] },
+      ],
+      'design-craft': [
+        { initials: 'ZO', color: 'bg-emerald-600/80', name: 'Zoe', time: '9:40 PM', text: 'The specular 1px top highlight on obsidian cards is chef’s kiss.', rx: [['✦', 8]] },
+      ],
+      astrophotography: [
+        { initials: 'MK', color: 'bg-violet-600/80', name: 'Maya', time: '9:15 PM', text: 'Uploaded 48 stacked Orion frames to Space Memory 🔭', rx: [['🚀', 7]] },
+      ],
+    };
+    let activeStageSpace = 'launch-room';
+
+    function selectStageSpace(space) {
+      playSound('click');
+      activeStageSpace = space;
+      ['launch-room', 'design-craft', 'astrophotography'].forEach((s) => {
+        const el = document.getElementById(`ss-${s}`);
+        if (el) {
+          el.className = s === space
+            ? 'w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-indigo-500/15 text-indigo-400'
+            : 'w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-muted hover:bg-indigo-500/10 transition-colors';
+        }
+      });
+      document.getElementById('stageChatTitle').textContent = space;
+      renderStageChat();
+    }
+
+    function renderStageChat() {
+      const list = document.getElementById('heroChatList');
+      list.innerHTML = stageChats[activeStageSpace]
+        .map(
+          (m) => `
+          <div class="flex items-start gap-2 spring-pop">
+            <div class="w-6 h-6 rounded-full ${m.color} flex items-center justify-center text-white text-[9px] font-bold shrink-0">${m.initials}</div>
+            <div class="glass-elevated rounded-2xl rounded-tl-sm px-3 py-2 text-xs flex-1">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="font-semibold">${m.name}</span>
+                <span class="text-[9px] font-mono text-dim">${m.time}</span>
+              </div>
+              <p class="text-muted leading-snug">${m.text}</p>
+              ${
+                m.rx.length
+                  ? `<div class="flex gap-1.5 mt-1.5">${m.rx
+                      .map(
+                        ([emoji, count]) =>
+                          `<button onclick="bumpReaction(this)" class="px-2 py-0.5 rounded-full bg-indigo-500/15 hover:bg-indigo-500/30 text-[10px] font-mono transition-transform active:scale-90">${emoji} <span>${count}</span></button>`
+                      )
+                      .join('')}</div>`
+                  : ''
+              }
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function bumpReaction(btn) {
+      playSound('tick');
+      const span = btn.querySelector('span');
+      span.textContent = Number(span.textContent) + 1;
+    }
+
+    function sendHeroChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('heroChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      playSound('click');
+      stageChats[activeStageSpace].push({
+        initials: 'YO',
+        color: 'bg-[#6366F1]',
+        name: 'You',
+        time: 'Just now',
+        text: text.replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+        rx: [],
+      });
+      renderStageChat();
+      const list = document.getElementById('heroChatList');
+      list.scrollTop = list.scrollHeight;
+      input.value = '';
+    }
+
+    /* ---------------------------------------------------------
+       5. SENSORY PLAYGROUND: ZERO-NOISE SIGNAL TOGGLE
+       --------------------------------------------------------- */
+    let cleanSignal = true;
+    function toggleSignalMode() {
+      cleanSignal = !cleanSignal;
+      playSound('tick');
+      renderSignalPreview();
+    }
+
+    function renderSignalPreview() {
+      const btn = document.getElementById('signalToggleBtn');
+      const box = document.getElementById('signalPreview');
+      if (cleanSignal) {
+        btn.textContent = 'Arc Signal';
+        btn.className = 'text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400';
+        box.innerHTML = `
+          <div class="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
+            <span class="font-medium">Maya · Orion Nebula Stack</span>
+            <span class="font-mono text-[10px] text-cyan-400">2m</span>
+          </div>
+          <div class="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
+            <span class="font-medium">Arjun · 120fps Shader Update</span>
+            <span class="font-mono text-[10px] text-cyan-400">9m</span>
+          </div>
+          <p class="text-[10px] font-mono text-emerald-400 text-center">✓ 100% Friends · Chronological</p>
+        `;
+      } else {
+        btn.textContent = 'Algorithmic Noise';
+        btn.className = 'text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400';
+        box.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] px-2 py-1 rounded-lg bg-rose-500/10 text-rose-300">
+            <span>Sponsored Ad · Buy Crypto Now</span>
+            <span class="font-mono text-[9px]">AD</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] px-2 py-1 rounded-lg bg-zinc-500/15 text-dim">
+            <span>Suggested Stranger · Viral Ragebait</span>
+            <span class="font-mono text-[9px]">4d ago</span>
+          </div>
+          <p class="text-[10px] font-mono text-rose-400 text-center">✕ Cluttered · Engagement Bait</p>
+        `;
+      }
+    }
+
+    /* ---------------------------------------------------------
+       6. BENTO ARCHITECTURE (SPACES, PROJECTS, MEMORY, AI)
+       --------------------------------------------------------- */
+    const channelsData = {
+      general: [
+        { user: 'Founder', initials: 'DS', color: 'from-[#6366F1] to-[#38BDF8]', msg: 'Welcome to Arc v1.0! Drop your favorite Obsidian dark-mode captures below.', replies: ['Maya: Already set as my daily driver!', 'Arjun: Zero lag on Android 16.'] },
+        { user: 'Zoe', initials: 'ZO', color: 'from-emerald-500 to-teal-600', msg: 'Moved our whole design club into a Living Space—way cleaner than noisy servers.', replies: ['Founder: Love hearing this ✦'] },
+      ],
+      'design-crit': [
+        { user: 'Maya', initials: 'MK', color: 'from-violet-600 to-indigo-500', msg: 'Specular 1px top-edge borders on the Bento cards give unreal physical depth.', replies: ['Zoe: Way crisper than flat gray outlines.'] },
+        { user: 'Founder', initials: 'DS', color: 'from-[#6366F1] to-[#38BDF8]', msg: 'Paired Plus Jakarta Sans with italic Instrument Serif for the manifesto.', replies: ['Maya: Editorial perfection.'] },
+      ],
+    };
+
+    function switchChannel(name) {
+      playSound('click');
+      ['general', 'design-crit'].forEach((ch) => {
+        document.getElementById(`ch-${ch}`).className =
+          ch === name ? 'px-2.5 py-1 rounded-lg bg-[#6366F1] text-white' : 'px-2.5 py-1 rounded-lg text-muted';
+      });
+      document.getElementById('channelFeed').innerHTML = channelsData[name]
+        .map(
+          (item, i) => `
+          <div class="glass-elevated rounded-2xl p-3.5 spring-pop">
+            <div class="flex items-start gap-3">
+              <div class="relative shrink-0">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br ${item.color} flex items-center justify-center text-white text-[11px] font-bold">${item.initials}</div>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#020204] absolute -bottom-0.5 -right-0.5"></span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold">${item.user}</span>
+                  <button onclick="toggleThread('th-${name}-${i}')" class="text-[10px] font-mono text-cyan-400 hover:underline">${item.replies.length} replies ▾</button>
+                </div>
+                <p class="text-xs text-muted mt-1 leading-relaxed">${item.msg}</p>
+                <div id="th-${name}-${i}" class="hidden mt-2.5 pl-3 border-l border-indigo-500/40 space-y-1.5">
+                  ${item.replies.map((r) => `<p class="text-[11px] text-dim">${r}</p>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function toggleThread(id) {
+      playSound('click');
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function togglePinnedDrawer() {
+      playSound('tick');
+      document.getElementById('pinnedDrawer').classList.toggle('hidden');
+    }
+
+    // Shared Projects
+    let projectView = 'milestones';
+    const projectTasks = [
+      { title: 'Cosmic ship sprite & glow', status: 'Done' },
+      { title: 'Supabase Realtime lobby', status: 'Done' },
+      { title: 'Asteroid physics engine', status: 'Building' },
+      { title: 'Publish playable demo', status: 'To Do' },
+    ];
+
+    function setProjectView(view) {
+      playSound('tick');
+      projectView = view;
+      document.getElementById('view-milestones').className = view === 'milestones' ? 'px-2.5 py-1 rounded-lg bg-[#6366F1] text-white' : 'px-2.5 py-1 rounded-lg text-muted';
+      document.getElementById('view-kanban').className = view === 'kanban' ? 'px-2.5 py-1 rounded-lg bg-[#6366F1] text-white' : 'px-2.5 py-1 rounded-lg text-muted';
+      document.getElementById('projectHint').textContent = view === 'milestones' ? 'Click any task to toggle completion' : 'Click any Kanban card to advance its stage →';
+      renderProject();
+    }
+
+    function toggleTask(idx) {
+      playSound('tick');
+      if (projectView === 'milestones') {
+        projectTasks[idx].status = projectTasks[idx].status === 'Done' ? 'Building' : 'Done';
+      } else {
+        const order = ['To Do', 'Building', 'Done'];
+        projectTasks[idx].status = order[(order.indexOf(projectTasks[idx].status) + 1) % order.length];
+      }
+      renderProject();
+    }
+
+    function renderProject() {
+      const done = projectTasks.filter((t) => t.status === 'Done').length;
+      const pct = Math.round((done / projectTasks.length) * 100);
+      document.getElementById('projPct').textContent = `${pct}%`;
+      document.getElementById('projBar').style.width = `${pct}%`;
+
+      const container = document.getElementById('projectContainer');
+      if (projectView === 'milestones') {
+        container.innerHTML = `<div class="space-y-2">${projectTasks
+          .map(
+            (t, i) => `
+            <button onclick="toggleTask(${i})" class="w-full flex items-center gap-3 p-2.5 rounded-xl glass-elevated hover:border-indigo-400/40 text-left text-xs transition-all">
+              <span class="w-4 h-4 rounded flex items-center justify-center border ${t.status === 'Done' ? 'bg-[#6366F1] border-indigo-400 text-white' : 'border-zinc-500/50 text-transparent'} text-[10px]">✓</span>
+              <span class="${t.status === 'Done' ? 'line-through text-dim' : 'font-medium'}">${t.title}</span>
+            </button>
+          `
+          )
+          .join('')}</div>`;
+      } else {
+        const cols = ['To Do', 'Building', 'Done'];
+        container.innerHTML = `<div class="grid grid-cols-3 gap-2">${cols
+          .map(
+            (col) => `
+            <div class="glass-elevated rounded-xl p-2 space-y-1.5">
+              <p class="text-[10px] font-mono uppercase text-dim">${col}</p>
+              ${projectTasks
+                .map((t, i) =>
+                  t.status === col
+                    ? `<button onclick="toggleTask(${i})" class="w-full text-left p-1.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/25 text-[10px] leading-tight transition-colors">${t.title}</button>`
+                    : ''
+                )
+                .join('')}
+            </div>
+          `
+          )
+          .join('')}</div>`;
+      }
+    }
+
+    // Space Memory with Clickable [[Backlinks]]
+    const memoryDocs = [
+      { title: 'Supabase RLS Policies for Living Spaces', link: '[[Backend]]', tag: 'Guide', by: '@founder' },
+      { title: 'GLSL Orbital Starfield Shader Snippet', link: '[[2D Space Game]]', tag: 'Snippet', by: '@arjun' },
+      { title: '50mm Deep-Sky Stacking Workflow', link: '[[Astrophotography]]', tag: 'Guide', by: '@maya' },
+      { title: 'Spring Physics Micro-Animation Curves', link: '[[Design System]]', tag: 'Decision', by: '@zoe' },
+    ];
+
+    function filterByBacklink(link) {
+      playSound('click');
+      const input = document.getElementById('memoryQuery');
+      input.value = link;
+      renderMemory();
+    }
+
+    function renderMemory() {
+      const q = document.getElementById('memoryQuery').value.toLowerCase().trim();
+      const hits = memoryDocs.filter(
+        (d) => d.title.toLowerCase().includes(q) || d.link.toLowerCase().includes(q) || d.tag.toLowerCase().includes(q)
+      );
+      const box = document.getElementById('memoryResults');
+      if (!hits.length) {
+        box.innerHTML = `<p class="text-xs text-dim text-center py-4 font-mono">No preserved entries match "${q}"</p>`;
+        return;
+      }
+      box.innerHTML = hits
+        .map(
+          (d) => `
+          <div class="glass-elevated rounded-xl p-3 flex items-center justify-between gap-3 hover:border-indigo-400/40 transition-colors">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold truncate">${d.title}</p>
+              <p class="text-[10px] font-mono text-dim">Preserved by ${d.by} · <button onclick="filterByBacklink('${d.link}')" class="text-cyan-400 hover:underline">${d.link}</button></p>
+            </div>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-400 shrink-0">${d.tag}</span>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // Arc AI Companion with Personality Selector
+    const personalities = {
+      'Curious Explorer': {
+        headline: 'Why stars flash cyan & violet on single exposures',
+        summary: 'Earth’s turbulent atmosphere acts like a moving prism. Stack 30 short frames together and the color shift cancels out—revealing true starlight.',
+      },
+      'Creative Director': {
+        headline: 'Turn atmospheric starlight into a kinetic UI palette',
+        summary: 'Sample the exact indigo-to-cyan refraction gradient from Orion’s core and apply it to your Shared Project’s hero shader for instant visual cohesion.',
+      },
+      'Chill Study Buddy': {
+        headline: 'Quick 2-minute breakdown: Atmospheric Scintillation',
+        summary: 'Think of air pockets like ripples on a pool. Stacking multiple quick photos averages out the ripples so your night-sky shot stays razor sharp.',
+      },
+    };
+    let activePersona = 'Curious Explorer';
+
+    function renderPersonalities() {
+      document.getElementById('personalityPills').innerHTML = Object.keys(personalities)
+        .map(
+          (p) => `
+          <button onclick="selectPersona('${p}')" class="px-3 py-1 rounded-full text-[11px] font-mono transition-all ${
+            p === activePersona
+              ? 'bg-[#6366F1] text-white shadow-[0_0_16px_rgba(99,102,241,0.5)]'
+              : 'glass-elevated text-muted hover:text-cyan-400'
+          }">${p}</button>
+        `
+        )
+        .join('');
+
+      document.getElementById('dropPersonaTag').textContent = activePersona;
+      document.getElementById('dropHeadline').textContent = personalities[activePersona].headline;
+      document.getElementById('dropSummary').textContent = personalities[activePersona].summary;
+    }
+
+    function selectPersona(p) {
+      playSound('tick');
+      activePersona = p;
+      renderPersonalities();
+    }
+
+    function turnIntoProjectToast() {
+      playSound('chime');
+      showToast(`Drafted "${personalities[activePersona].headline}" into Shared Projects!`);
+    }
+
+    /* ---------------------------------------------------------
+       7. SPOTLIGHT + 3D PERSPECTIVE TILT, ⌘K PALETTE & MODALS
+       --------------------------------------------------------- */
+    function trackSpotlightAndTilt(e, el) {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      el.style.setProperty('--mouse-x', `${x}px`);
+      el.style.setProperty('--mouse-y', `${y}px`);
+      if (!reduceMotion && el.classList.contains('tilt-card')) {
+        const rx = ((y / rect.height) - 0.5) * -5;
+        const ry = ((x / rect.width) - 0.5) * 5;
+        el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+    }
+
+    function resetTilt(el) {
+      el.style.transform = '';
+    }
+
+    const baseCommands = [
+      { label: 'Jump to Experience & Playable Stage', tag: 'Section', action: () => { location.hash = '#experience'; } },
+      { label: 'Jump to Feel the Craft Playground', tag: 'Section', action: () => { location.hash = '#craft'; } },
+      { label: 'Jump to 4-Pillar Architecture', tag: 'Section', action: () => { location.hash = '#architecture'; } },
+      { label: 'Jump to Cross-Platform Downloads', tag: 'Section', action: () => { location.hash = '#platforms'; } },
+      { label: 'Jump to Arc Pro Membership', tag: 'Section', action: () => { location.hash = '#membership'; } },
+      { label: 'Toggle Theme (Obsidian / Warm Cream)', tag: 'Theme', action: toggleTheme },
+      { label: 'Toggle Sound Haptics', tag: 'Audio', action: toggleSound },
+      { label: 'Toggle Reduce Motion', tag: 'Accessibility', action: toggleReduceMotion },
+      { label: 'Open Download & Early Access Modal', tag: 'Launch', action: () => openDownloadModal('web') },
+      { label: 'View Privacy Policy & Terms', tag: 'Legal', action: () => openLegalModal('privacy') },
+    ];
+
+    function openCommandPalette() {
+      playSound('click');
+      const m = document.getElementById('cmdModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      const input = document.getElementById('cmdInput');
+      input.value = '';
+      renderCommands();
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function renderCommands() {
+      const q = document.getElementById('cmdInput').value.toLowerCase().trim();
+      const all = [
+        ...baseCommands,
+        ...memoryDocs.map((d) => ({
+          label: `Space Memory: ${d.title}`,
+          tag: d.link,
+          action: () => {
+            location.hash = '#architecture';
+            filterByBacklink(d.link);
+          },
+        })),
+      ];
+      const filtered = all.filter((c) => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
+      window._activeCmds = filtered;
+      document.getElementById('cmdList').innerHTML = filtered.length
+        ? filtered
+            .map(
+              (c, i) => `
+              <button onclick="runCommand(${i})" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs hover:bg-indigo-500/15 transition-colors">
+                <span class="font-medium">${c.label}</span>
+                <span class="text-[10px] font-mono text-cyan-400">${c.tag}</span>
+              </button>
+            `
+            )
+            .join('')
+        : `<p class="text-xs text-dim text-center py-6 font-mono">No matching commands</p>`;
+    }
+
+    function runCommand(idx) {
+      closeModal('cmdModal');
+      if (window._activeCmds && window._activeCmds[idx]) {
+        window._activeCmds[idx].action();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCommandPalette();
+      } else if (e.key === 'Escape') {
+        ['cmdModal', 'downloadModal', 'legalModal'].forEach(closeModal);
+      }
+    });
+
+    function openDownloadModal(tab) {
+      playSound('click');
+      const modal = document.getElementById('downloadModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      switchDownloadTab(tab);
+    }
+
+    function switchDownloadTab(tab) {
+      playSound('tick');
+      ['web', 'desktop', 'android'].forEach((t) => {
+        document.getElementById(`tab-${t}`).className =
+          t === tab ? 'py-1.5 rounded-lg bg-[#6366F1] text-white' : 'py-1.5 rounded-lg text-muted';
+      });
+      const body = document.getElementById('downloadTabBody');
+      if (tab === 'web') {
+        body.innerHTML = `
+          <p class="text-xs text-muted leading-relaxed">Sign in with Google or Microsoft OAuth on our live Vercel deployment and jump straight into your close circle.</p>
+          <a href="https://arc-delta-ten.vercel.app" target="_blank" rel="noopener noreferrer" onclick="closeModal('downloadModal'); playSound('chime'); showToast('Launching Arc Web App...')" class="block text-center w-full py-3 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#6366F1] to-[#38BDF8] hover:opacity-95 transition-opacity">Open Arc Web →</a>
+        `;
+      } else if (tab === 'desktop') {
+        body.innerHTML = `
+          <p class="text-xs text-muted leading-relaxed">Native desktop app—instant startup, Pure Black frame, and global <span class="font-mono">⌘K</span> search.</p>
+          <div class="space-y-2">
+            <a href="./downloads/ARC-Setup-1.0.0.exe" download="ARC-Setup-1.0.0.exe" onclick="playSound('chime'); showToast('Downloading ARC-Setup-1.0.0.exe...')" class="w-full px-4 py-2.5 rounded-xl bg-[#6366F1]/15 border border-indigo-400/40 hover:border-indigo-400 text-xs font-medium flex justify-between items-center transition-colors"><span>Windows Installer (.exe)</span><span class="font-mono text-indigo-400">v1.0.0 ↓</span></a>
+            <button disabled class="w-full px-4 py-2.5 rounded-xl glass-elevated opacity-50 cursor-not-allowed text-xs font-medium flex justify-between"><span>macOS (.dmg)</span><span class="font-mono text-dim">Coming soon</span></button>
+            <button disabled class="w-full px-4 py-2.5 rounded-xl glass-elevated opacity-50 cursor-not-allowed text-xs font-medium flex justify-between"><span>Linux (.AppImage)</span><span class="font-mono text-dim">Coming soon</span></button>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <p class="text-xs text-muted leading-relaxed">Join our Google Play 14-day Closed Beta with your Gmail, or grab the direct signed beta APK.</p>
+          <form onsubmit="submitAndroidBeta(event)" class="space-y-2.5">
+            <input id="betaEmail" type="email" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl text-xs glass-elevated focus:outline-none focus:ring-1 focus:ring-cyan-400" />
+            <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90">Request Play Closed Beta Invite</button>
+          </form>
+          <button onclick="playSound('click'); showToast('Downloading Arc-v1.0-beta.apk...')" class="w-full py-2.5 rounded-xl text-xs font-medium glass-elevated hover:border-cyan-400/50">Download Direct Beta .APK</button>
+        `;
+      }
+    }
+
+    function submitAndroidBeta(e) {
+      e.preventDefault();
+      playSound('chime');
+      const email = document.getElementById('betaEmail').value;
+      document.getElementById('downloadTabBody').innerHTML = `
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-2">
+          <p class="text-sm font-semibold text-emerald-400">✓ You're on the Play Beta list!</p>
+          <p class="text-xs text-muted">We queued a Google Play Closed Testing invite for <span class="font-mono">${email}</span>.</p>
+        </div>
+      `;
+    }
+
+    function openLegalModal(type) {
+      playSound('click');
+      const modal = document.getElementById('legalModal');
+      const body = document.getElementById('legalModalBody');
+      ['privacy', 'terms', 'delete'].forEach((t) => {
+        document.getElementById(`leg-${t}`).className =
+          t === type ? 'px-3 py-1.5 rounded-xl bg-[#6366F1] text-white' : 'px-3 py-1.5 rounded-xl glass-elevated text-muted';
+      });
+      if (type === 'privacy') {
+        body.innerHTML = `
+          <h3 class="font-display font-bold text-2xl">Privacy Policy</h3>
+          <p class="text-xs font-mono text-dim">Effective December 13, 2026 · Arc by Dragon Studios</p>
+          <p class="text-muted"><strong>Authentication &amp; Profile:</strong> Arc uses Google and Microsoft OAuth. We store only your email, display name, avatar, <span class="font-mono">@username</span>, and optional interest tags.</p>
+          <p class="text-muted"><strong>Infrastructure:</strong> Data is stored securely on <strong>Supabase</strong> with PostgreSQL Row-Level Security and encrypted HTTPS/TLS in transit. Web hosting is served via <strong>Vercel</strong>. We never sell your data or run third-party ad trackers.</p>
+        `;
+      } else if (type === 'terms') {
+        body.innerHTML = `
+          <h3 class="font-display font-bold text-2xl">Terms &amp; Conditions</h3>
+          <p class="text-xs font-mono text-dim">Effective December 13, 2026 · Arc by Dragon Studios</p>
+          <p class="text-muted"><strong>Ownership:</strong> You retain full ownership of all posts, messages, Space Memory entries, and Shared Projects you create on Arc.</p>
+          <p class="text-muted"><strong>Community Standards:</strong> Users must be at least 13 years old. Harassment, hate speech, explicit content, spam, or attempts to disrupt Arc’s infrastructure are prohibited.</p>
+        `;
+      } else {
+        body.innerHTML = `
+          <h3 class="font-display font-bold text-2xl">Delete Account</h3>
+          <p class="text-xs text-muted">Enter your registered email or <span class="font-mono">@username</span> to permanently remove your Arc account and associated data from Supabase within 30 days.</p>
+          <form onsubmit="event.preventDefault(); closeModal('legalModal'); playSound('tick'); showToast('Account deletion request submitted.')" class="space-y-3 pt-2">
+            <input type="text" required placeholder="Email or @username" class="w-full px-3.5 py-2.5 rounded-xl text-xs glass-elevated focus:outline-none focus:ring-1 focus:ring-rose-500" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500">Request Permanent Deletion</button>
+          </form>
+        `;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    /* ---------------------------------------------------------
+       8. INITIALIZATION ON WINDOW LOAD
+       --------------------------------------------------------- */
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      drawSpaceCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      renderHeroPoll();
+      renderStageChat();
+      renderSignalPreview();
+      switchChannel('general');
+      renderProject();
+      renderMemory();
+      renderPersonalities();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
