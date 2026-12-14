@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arc — A quieter universe for real friends</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%23020204'/%3E%3Cpath d='M12 52 C17 29, 24 11, 32 9 C40 7, 47 23, 52 52' stroke='%236366F1' stroke-width='6.5' stroke-linecap='round'/%3E%3Cpath d='M17 45 C24 35, 37 36, 46 25 C50 20, 46 12, 37 13' stroke='%2338BDF8' stroke-width='5.2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -374,12 +375,12 @@
       </a>
 
       <!-- Smooth-Scroll Links -->
-      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-muted">
-        <a href="#experience" onclick="playSound('click')" class="hover:text-indigo-400 transition-colors">Experience</a>
-        <a href="#craft" onclick="playSound('click')" class="hover:text-indigo-400 transition-colors">Craft</a>
-        <a href="#architecture" onclick="playSound('click')" class="hover:text-indigo-400 transition-colors">Architecture</a>
-        <a href="#platforms" onclick="playSound('click')" class="hover:text-indigo-400 transition-colors">Platforms</a>
-        <a href="#membership" onclick="playSound('click')" class="hover:text-indigo-400 transition-colors">Arc Pro</a>
+      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-muted" id="topNavLinks">
+        <a href="#experience" data-nav-section="experience" class="hover:text-indigo-400 transition-colors">Experience</a>
+        <a href="#craft" data-nav-section="craft" class="hover:text-indigo-400 transition-colors">Craft</a>
+        <a href="#architecture" data-nav-section="architecture" class="hover:text-indigo-400 transition-colors">Architecture</a>
+        <a href="#platforms" data-nav-section="platforms" class="hover:text-indigo-400 transition-colors">Platforms</a>
+        <a href="#membership" data-nav-section="membership" class="hover:text-indigo-400 transition-colors">Arc Pro</a>
       </nav>
 
       <!-- Tactile Controls -->
@@ -391,18 +392,6 @@
           class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-mono glass-elevated text-muted hover:text-cyan-400 hover:border-cyan-400/40 transition-all"
         >
           <span>⌘K</span>
-        </button>
-
-        <!-- Sound Haptics Toggle -->
-        <button
-          id="soundBtn"
-          onclick="toggleSound()"
-          title="Toggle Subtle Sound Haptics"
-          aria-pressed="true"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-mono glass-elevated text-muted hover:text-cyan-400 transition-all"
-        >
-          <span id="soundIcon">🔊</span>
-          <span class="hidden xl:inline" id="soundLabel">Sound</span>
         </button>
 
         <!-- Obsidian / Warm Cream Theme Toggle -->
@@ -482,18 +471,28 @@
 
           <!-- Dual Magnetic CTAs -->
           <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <button onclick="openDownloadModal('web')" class="magnetic-btn btn-beam-wrap active:scale-95">
+            <a href="https://arc-delta-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="magnetic-btn btn-beam-wrap active:scale-95">
               <span class="btn-beam-inner px-7 py-3.5 text-sm font-semibold flex items-center gap-2">
                 <span>Launch Arc Web</span>
                 <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
               </span>
-            </button>
+            </a>
+
+            <a
+              href="./downloads/ARC-Setup-1.0.0.exe"
+              download="ARC-Setup-1.0.0.exe"
+              onclick="showToast('Downloading ARC-Setup-1.0.0.exe...')"
+              class="magnetic-btn px-6 py-3.5 rounded-full text-sm font-semibold glass-surface hover:border-indigo-400/50 transition-all active:scale-95 flex items-center gap-2"
+            >
+              <span>Windows App (.exe)</span>
+              <span class="text-xs font-mono text-indigo-400">↓</span>
+            </a>
 
             <button
               onclick="openDownloadModal('android')"
-              class="magnetic-btn px-6 py-3.5 rounded-full text-sm font-semibold glass-surface hover:border-indigo-400/50 transition-all active:scale-95"
+              class="magnetic-btn px-5 py-3.5 rounded-full text-sm font-medium glass-elevated hover:border-cyan-400/50 transition-all active:scale-95 text-muted hover:text-cyan-400"
             >
-              Get Android &amp; Desktop
+              All Platforms
             </button>
           </div>
         </div>
@@ -729,7 +728,7 @@
               <span class="text-xs font-mono text-cyan-400">▲ <span id="padUpvoteNum">108</span></span>
             </div>
             <h3 class="font-display font-bold text-lg mb-1">Double-Tap Physics</h3>
-            <p class="text-xs text-muted mb-4">Tap or double-tap the pad to feel the Indigo shockwave, particle sparks, and synthesized glass chime.</p>
+            <p class="text-xs text-muted mb-4">Tap or double-tap the pad to feel the Indigo shockwave and spring-physics particle sparks.</p>
 
             <div
               id="sensoryPad"
@@ -966,10 +965,14 @@
             </div>
             <h3 class="font-display font-bold text-xl mb-2">Arc for Desktop</h3>
             <p class="text-sm text-muted leading-relaxed mb-6">Native Windows desktop app with instant startup, Pure Black frame, and global <span class="font-mono text-xs">⌘K</span> search. macOS &amp; Linux coming soon.</p>
+            <p class="text-sm text-muted leading-relaxed mb-6">Native Windows desktop app with instant startup, Pure Black frame, and global <span class="font-mono text-xs">⌘K</span> search.</p>
           </div>
           <button onclick="openDownloadModal('desktop')" class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-violet-400/50 transition-colors">
             Download Desktop
           </button>
+          <a href="./downloads/ARC-Setup-1.0.0.exe" download="ARC-Setup-1.0.0.exe" onclick="showToast('Downloading ARC-Setup-1.0.0.exe...')" class="relative z-10 block text-center w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-violet-400/50 transition-colors">
+            Download Windows (.exe) ↓
+          </a>
         </div>
 
         <div class="spotlight-card tilt-card glass-surface rounded-3xl p-7 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
@@ -977,6 +980,7 @@
             <div class="flex items-center justify-between mb-6">
               <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-400 font-mono text-xs font-semibold">APK</div>
               <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400">Kotlin Native</span>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400">Android .apk</span>
             </div>
             <h3 class="font-display font-bold text-xl mb-2">Arc for Android</h3>
             <p class="text-sm text-muted leading-relaxed mb-6">Pure Kotlin &amp; Jetpack Compose architecture engineered for 120Hz fluidity, spring-physics chat, and effortless circles.</p>
@@ -984,6 +988,9 @@
           <button onclick="openDownloadModal('android')" class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-cyan-400/50 transition-colors">
             Join Android Beta
           </button>
+          <a href="./downloads/ARC.apk" download="ARC.apk" onclick="showToast('Downloading ARC.apk...')" class="relative z-10 block text-center w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-cyan-400/50 transition-colors">
+            Download Android (.apk) ↓
+          </a>
         </div>
       </div>
     </section>
@@ -1187,72 +1194,9 @@
        ========================================================= -->
   <script>
     /* ---------------------------------------------------------
-       1. WEB AUDIO API SYNTHESIZED MICRO-SOUNDS (TACTILE HAPTICS)
+       1. SILENT HAPTIC STUB (AUDIO REMOVED)
        --------------------------------------------------------- */
-    let soundEnabled = true;
-    let audioCtx = null;
-
-    function getAudioCtx() {
-      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    function playSound(type = 'click') {
-      if (!soundEnabled) return;
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        if (type === 'click') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(760, now);
-          osc.frequency.exponentialRampToValueAtTime(420, now + 0.045);
-          gain.gain.setValueAtTime(0.04, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-          osc.start(now);
-          osc.stop(now + 0.05);
-        } else if (type === 'tick') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(880, now + 0.05);
-          gain.gain.setValueAtTime(0.045, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-          osc.start(now);
-          osc.stop(now + 0.06);
-        } else if (type === 'chime') {
-          // Warm glass chord chime
-          [523.25, 659.25, 987.77].forEach((freq, i) => {
-            const o = ctx.createOscillator();
-            const g = ctx.createGain();
-            o.type = 'sine';
-            o.frequency.setValueAtTime(freq, now + i * 0.02);
-            g.gain.setValueAtTime(0.035, now + i * 0.02);
-            g.gain.exponentialRampToValueAtTime(0.0008, now + 0.35 + i * 0.03);
-            o.connect(g);
-            g.connect(ctx.destination);
-            o.start(now + i * 0.02);
-            o.stop(now + 0.4);
-          });
-        }
-      } catch (_) {}
-    }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
-      document.getElementById('soundBtn').setAttribute('aria-pressed', String(soundEnabled));
-      if (soundEnabled) playSound('tick');
-    }
+    function playSound() {}
 
     /* ---------------------------------------------------------
        2. THEME, REDUCE MOTION, SCROLL BEAM & TOAST
@@ -1876,25 +1820,29 @@
     }
 
     const baseCommands = [
+      { label: 'Launch Arc Web (arc-delta-ten.vercel.app)', tag: 'Web', action: () => window.open('https://arc-delta-ten.vercel.app', '_blank', 'noopener,noreferrer') },
+      { label: 'Download Arc for Windows (.exe)', tag: 'Desktop', action: () => { const a = document.createElement('a'); a.href = './downloads/ARC-Setup-1.0.0.exe'; a.download = 'ARC-Setup-1.0.0.exe'; a.click(); showToast('Downloading ARC-Setup-1.0.0.exe...'); } },
+      { label: 'Download Arc for Android (.apk)', tag: 'Android', action: () => { const a = document.createElement('a'); a.href = './downloads/ARC.apk'; a.download = 'ARC.apk'; a.click(); showToast('Downloading ARC.apk...'); } },
       { label: 'Jump to Experience & Playable Stage', tag: 'Section', action: () => { location.hash = '#experience'; } },
       { label: 'Jump to Feel the Craft Playground', tag: 'Section', action: () => { location.hash = '#craft'; } },
       { label: 'Jump to 4-Pillar Architecture', tag: 'Section', action: () => { location.hash = '#architecture'; } },
       { label: 'Jump to Cross-Platform Downloads', tag: 'Section', action: () => { location.hash = '#platforms'; } },
       { label: 'Jump to Arc Pro Membership', tag: 'Section', action: () => { location.hash = '#membership'; } },
       { label: 'Toggle Theme (Obsidian / Warm Cream)', tag: 'Theme', action: toggleTheme },
-      { label: 'Toggle Sound Haptics', tag: 'Audio', action: toggleSound },
       { label: 'Toggle Reduce Motion', tag: 'Accessibility', action: toggleReduceMotion },
       { label: 'Open Download & Early Access Modal', tag: 'Launch', action: () => openDownloadModal('web') },
       { label: 'View Privacy Policy & Terms', tag: 'Legal', action: () => openLegalModal('privacy') },
     ];
 
+    let activeCmdIdx = 0;
+
     function openCommandPalette() {
-      playSound('click');
       const m = document.getElementById('cmdModal');
       m.classList.remove('hidden');
       m.classList.add('flex');
       const input = document.getElementById('cmdInput');
       input.value = '';
+      activeCmdIdx = 0;
       renderCommands();
       setTimeout(() => input.focus(), 50);
     }
@@ -1914,11 +1862,12 @@
       ];
       const filtered = all.filter((c) => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
       window._activeCmds = filtered;
+      if (activeCmdIdx >= filtered.length) activeCmdIdx = Math.max(0, filtered.length - 1);
       document.getElementById('cmdList').innerHTML = filtered.length
         ? filtered
             .map(
               (c, i) => `
-              <button onclick="runCommand(${i})" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs hover:bg-indigo-500/15 transition-colors">
+              <button onclick="runCommand(${i})" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs transition-colors ${i === activeCmdIdx ? 'bg-indigo-500/20 text-indigo-300' : 'hover:bg-indigo-500/15'}">
                 <span class="font-medium">${c.label}</span>
                 <span class="text-[10px] font-mono text-cyan-400">${c.tag}</span>
               </button>
@@ -1939,10 +1888,43 @@
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         openCommandPalette();
-      } else if (e.key === 'Escape') {
+        return;
+      }
+      if (e.key === 'Escape') {
         ['cmdModal', 'downloadModal', 'legalModal'].forEach(closeModal);
+        return;
+      }
+      const cmdModal = document.getElementById('cmdModal');
+      if (cmdModal && !cmdModal.classList.contains('hidden') && window._activeCmds?.length) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeCmdIdx = (activeCmdIdx + 1) % window._activeCmds.length;
+          renderCommands();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeCmdIdx = (activeCmdIdx - 1 + window._activeCmds.length) % window._activeCmds.length;
+          renderCommands();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          runCommand(activeCmdIdx);
+        }
       }
     });
+
+    // Active section scrollspy for floating navbar
+    const navSections = ['experience', 'craft', 'architecture', 'platforms', 'membership'];
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY + 180;
+      let current = navSections[0];
+      for (const id of navSections) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollY) current = id;
+      }
+      document.querySelectorAll('#topNavLinks a[data-nav-section]').forEach((a) => {
+        const isActive = a.getAttribute('data-nav-section') === current;
+        a.classList.toggle('text-indigo-400', isActive);
+      });
+    }, { passive: true });
 
     function openDownloadModal(tab) {
       playSound('click');
@@ -1972,11 +1954,16 @@
             <button disabled class="w-full px-4 py-2.5 rounded-xl glass-elevated opacity-50 cursor-not-allowed text-xs font-medium flex justify-between"><span>macOS (.dmg)</span><span class="font-mono text-dim">Coming soon</span></button>
             <button disabled class="w-full px-4 py-2.5 rounded-xl glass-elevated opacity-50 cursor-not-allowed text-xs font-medium flex justify-between"><span>Linux (.AppImage)</span><span class="font-mono text-dim">Coming soon</span></button>
           </div>
+          <p class="text-xs text-muted leading-relaxed">Native Windows desktop app—instant startup, Pure Black frame, and global <span class="font-mono">⌘K</span> search.</p>
+          <a href="./downloads/ARC-Setup-1.0.0.exe" download="ARC-Setup-1.0.0.exe" onclick="showToast('Downloading ARC-Setup-1.0.0.exe...')" class="w-full px-4 py-3 rounded-xl bg-[#6366F1]/15 border border-indigo-400/40 hover:border-indigo-400 text-xs font-medium flex justify-between items-center transition-colors"><span>Windows Installer (.exe)</span><span class="font-mono text-indigo-400">v1.0.0 ↓</span></a>
         `;
       } else {
         body.innerHTML = `
           <p class="text-xs text-muted leading-relaxed">Join our Google Play 14-day Closed Beta with your Gmail, or grab the direct signed beta APK.</p>
           <form onsubmit="submitAndroidBeta(event)" class="space-y-2.5">
+          <p class="text-xs text-muted leading-relaxed">Install the direct Android APK right away, or request a Google Play Closed Beta invite with your Gmail.</p>
+          <a href="./downloads/ARC.apk" download="ARC.apk" onclick="showToast('Downloading ARC.apk...')" class="w-full px-4 py-3 rounded-xl bg-cyan-500/15 border border-cyan-400/40 hover:border-cyan-400 text-xs font-medium flex justify-between items-center transition-colors"><span>Download Android APK (ARC.apk)</span><span class="font-mono text-cyan-400">6.1 MB ↓</span></a>
+          <form onsubmit="submitAndroidBeta(event)" class="space-y-2.5 pt-1">
             <input id="betaEmail" type="email" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl text-xs glass-elevated focus:outline-none focus:ring-1 focus:ring-cyan-400" />
             <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90">Request Play Closed Beta Invite</button>
           </form>
