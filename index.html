@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arc — A quieter universe for real friends</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%23020204'/%3E%3Cpath d='M12 52 C17 29, 24 11, 32 9 C40 7, 47 23, 52 52' stroke='%236366F1' stroke-width='6.5' stroke-linecap='round'/%3E%3Cpath d='M17 45 C24 35, 37 36, 46 25 C50 20, 46 12, 37 13' stroke='%2338BDF8' stroke-width='5.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%23020204'/%3E%3Cpath d='M12 52 C17 29, 24 11, 32 9 C40 7, 47 23, 52 52' stroke='%236366F1' stroke-width='6.5' stroke-linecap='round'/%3E%3Cpath d='M17 45 C24 35, 37 36, 46 25 C50 20, 46 12, 37 13' stroke='%2338BDF8' stroke-width='5.2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
+      https://github.com/DragonOjas/FanVerse/releases/new
+        darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -122,9 +127,17 @@
       -webkit-backdrop-filter: blur(26px);
     }
 
-    .text-muted { color: var(--text-secondary); }
-    .text-dim { color: var(--text-tertiary); }
-    .border-hairline { border-color: var(--border-hairline); }
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .text-dim {
+      color: var(--text-tertiary);
+    }
+
+    .border-hairline {
+      border-color: var(--border-hairline);
+    }
 
     /* =========================================================
        2. TYPOGRAPHY & CONIC-GRADIENT LIGHT BEAM CTA
@@ -147,7 +160,9 @@
     }
 
     @keyframes spinBeam {
-      to { --beam-angle: 360deg; }
+      to {
+        --beam-angle: 360deg;
+      }
     }
 
     .btn-beam-wrap {
@@ -155,7 +170,7 @@
       display: inline-flex;
       padding: 1.5px;
       border-radius: 9999px;
-      background: conic-gradient(from var(--beam-angle), rgba(99,102,241,0.18) 0deg, #38BDF8 60deg, #6366F1 125deg, #8B5CF6 185deg, rgba(99,102,241,0.15) 250deg, rgba(99,102,241,0.18) 360deg);
+      background: conic-gradient(from var(--beam-angle), rgba(99, 102, 241, 0.18) 0deg, #38BDF8 60deg, #6366F1 125deg, #8B5CF6 185deg, rgba(99, 102, 241, 0.15) 250deg, rgba(99, 102, 241, 0.18) 360deg);
       animation: spinBeam 3.4s linear infinite;
       box-shadow: 0 0 34px -6px rgba(99, 102, 241, 0.58);
       transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
@@ -209,9 +224,20 @@
     }
 
     @keyframes radialBurst {
-      0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.95; }
-      70% { transform: translate(-50%, -50%) scale(1.8); opacity: 0.42; }
-      100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+      0% {
+        transform: translate(-50%, -50%) scale(0.15);
+        opacity: 0.95;
+      }
+
+      70% {
+        transform: translate(-50%, -50%) scale(1.8);
+        opacity: 0.42;
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0;
+      }
     }
 
     .upvote-burst {
@@ -225,8 +251,15 @@
     }
 
     @keyframes sparkFly {
-      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; }
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0);
+        opacity: 0;
+      }
     }
 
     .burst-spark {
@@ -239,8 +272,15 @@
     }
 
     @keyframes digitRoll {
-      0% { transform: translateY(10px); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
+      0% {
+        transform: translateY(10px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
 
     .digit-roll {
@@ -249,9 +289,20 @@
     }
 
     @keyframes springPop {
-      0% { opacity: 0; transform: translateY(12px) scale(0.92); }
-      65% { opacity: 1; transform: translateY(-2px) scale(1.02); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.92);
+      }
+
+      65% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.02);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .spring-pop {
@@ -259,8 +310,15 @@
     }
 
     @keyframes pulseEmerald {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
-      50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+      }
+
+      50% {
+        box-shadow: 0 0 0 6px rgba(52, 211, 153, 0);
+      }
     }
 
     .presence-dot {
@@ -268,8 +326,13 @@
     }
 
     @keyframes storyProgress {
-      from { width: 0%; }
-      to { width: 100%; }
+      from {
+        width: 0%;
+      }
+
+      to {
+        width: 100%;
+      }
     }
 
     .story-bar-fill {
@@ -304,9 +367,19 @@
       transform: translateY(0);
     }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.24); border-radius: 9999px; }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.24);
+      border-radius: 9999px;
+    }
 
     /* =========================================================
        4. REDUCE MOTION ACCESSIBILITY OVERRIDE
@@ -332,6 +405,7 @@
     }
   </style>
 </head>
+
 <body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
 
   <!-- Top Hairline Scroll-Progress Light Beam -->
@@ -342,7 +416,9 @@
 
   <!-- Volumetric Ambient Light Leaks -->
   <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
-    <div class="absolute -top-52 left-1/2 -translate-x-1/2 w-[880px] h-[460px] rounded-full bg-[#6366F1]/20 blur-[150px]"></div>
+    <div
+      class="absolute -top-52 left-1/2 -translate-x-1/2 w-[880px] h-[460px] rounded-full bg-[#6366F1]/20 blur-[150px]">
+    </div>
     <div class="absolute top-1/3 -left-40 w-[520px] h-[520px] rounded-full bg-[#38BDF8]/12 blur-[150px]"></div>
     <div class="absolute bottom-0 -right-40 w-[560px] h-[560px] rounded-full bg-[#8B5CF6]/14 blur-[160px]"></div>
   </div>
@@ -351,10 +427,14 @@
        1. FLOATING GLASS PILL NAVBAR
        ========================================================= -->
   <header class="fixed top-4 inset-x-0 z-50 px-3 sm:px-4">
-    <div class="max-w-6xl mx-auto glass-pill-nav rounded-full px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+    <div
+      class="max-w-6xl mx-auto glass-pill-nav rounded-full px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
       <!-- Custom Inline SVG Arc Ribbon Logo + Wordmark -->
-      <a href="#" onclick="playSound('click')" class="flex items-center gap-2.5 group focus:outline-none shrink-0" aria-label="Arc Home">
-        <svg class="w-8 h-8 drop-shadow-[0_0_12px_rgba(56,189,248,0.55)] transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <a href="#" onclick="playSound('click')" class="flex items-center gap-2.5 group focus:outline-none shrink-0"
+        aria-label="Arc Home">
+        <svg
+          class="w-8 h-8 drop-shadow-[0_0_12px_rgba(56,189,248,0.55)] transition-transform duration-300 group-hover:scale-105"
+          viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="arcNavGradA" x1="10" y1="54" x2="54" y2="10" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#38BDF8" />
@@ -367,18 +447,23 @@
               <stop offset="100%" stop-color="#38BDF8" />
             </linearGradient>
           </defs>
-          <path d="M12 52 C17 29, 24 11, 32 9 C40 7, 47 23, 52 52" stroke="url(#arcNavGradA)" stroke-width="6.5" stroke-linecap="round" />
-          <path d="M17 45 C24 35, 37 36, 46 25 C50 20, 46 12, 37 13" stroke="url(#arcNavGradB)" stroke-width="5.2" stroke-linecap="round" />
-          <path d="M25 46 L32 24 L39 46" stroke="url(#arcNavGradA)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
+          <path d="M12 52 C17 29, 24 11, 32 9 C40 7, 47 23, 52 52" stroke="url(#arcNavGradA)" stroke-width="6.5"
+            stroke-linecap="round" />
+          <path d="M17 45 C24 35, 37 36, 46 25 C50 20, 46 12, 37 13" stroke="url(#arcNavGradB)" stroke-width="5.2"
+            stroke-linecap="round" />
+          <path d="M25 46 L32 24 L39 46" stroke="url(#arcNavGradA)" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round" opacity="0.92" />
         </svg>
         <span class="font-display font-extrabold text-sm sm:text-base tracking-[0.18em]">ARC</span>
       </a>
 
       <!-- Smooth-Scroll Links -->
       <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-muted" id="topNavLinks">
-        <a href="#experience" data-nav-section="experience" class="hover:text-indigo-400 transition-colors">Experience</a>
+        <a href="#experience" data-nav-section="experience"
+          class="hover:text-indigo-400 transition-colors">Experience</a>
         <a href="#craft" data-nav-section="craft" class="hover:text-indigo-400 transition-colors">Craft</a>
-        <a href="#architecture" data-nav-section="architecture" class="hover:text-indigo-400 transition-colors">Architecture</a>
+        <a href="#architecture" data-nav-section="architecture"
+          class="hover:text-indigo-400 transition-colors">Architecture</a>
         <a href="#platforms" data-nav-section="platforms" class="hover:text-indigo-400 transition-colors">Platforms</a>
         <a href="#membership" data-nav-section="membership" class="hover:text-indigo-400 transition-colors">Arc Pro</a>
       </nav>
@@ -386,33 +471,21 @@
       <!-- Tactile Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <!-- ⌘K Command Palette -->
-        <button
-          onclick="openCommandPalette()"
-          title="Command Palette (Ctrl/Cmd + K)"
-          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-mono glass-elevated text-muted hover:text-cyan-400 hover:border-cyan-400/40 transition-all"
-        >
+        <button onclick="openCommandPalette()" title="Command Palette (Ctrl/Cmd + K)"
+          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-mono glass-elevated text-muted hover:text-cyan-400 hover:border-cyan-400/40 transition-all">
           <span>⌘K</span>
         </button>
 
         <!-- Obsidian / Warm Cream Theme Toggle -->
-        <button
-          id="themeBtn"
-          onclick="toggleTheme()"
-          aria-label="Toggle Obsidian / Warm Cream Theme"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium glass-elevated hover:border-indigo-500/40 transition-all"
-        >
+        <button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle Obsidian / Warm Cream Theme"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium glass-elevated hover:border-indigo-500/40 transition-all">
           <span id="themeIcon">🌙</span>
           <span id="themeText" class="hidden md:inline">Obsidian</span>
         </button>
 
         <!-- Reduce Motion Toggle -->
-        <button
-          id="motionBtn"
-          onclick="toggleReduceMotion()"
-          title="Toggle Reduce Motion"
-          aria-pressed="false"
-          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-mono glass-elevated text-muted hover:text-indigo-400 transition-colors"
-        >
+        <button id="motionBtn" onclick="toggleReduceMotion()" title="Toggle Reduce Motion" aria-pressed="false"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-mono glass-elevated text-muted hover:text-indigo-400 transition-colors">
           <span id="motionDot" class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
           <span class="hidden xl:inline" id="motionLabel">Motion</span>
         </button>
@@ -423,7 +496,8 @@
         </button>
 
         <!-- Mobile Menu Button -->
-        <button onclick="toggleMobileMenu()" class="lg:hidden p-1.5 rounded-full glass-elevated" aria-label="Toggle Menu">
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-1.5 rounded-full glass-elevated"
+          aria-label="Toggle Menu">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -432,15 +506,22 @@
     </div>
 
     <!-- Mobile Nav Drawer -->
-    <div id="mobileMenu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 glass-pill-nav rounded-2xl p-3 space-y-1 text-sm">
-      <a href="#experience" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Experience</a>
+    <div id="mobileMenu"
+      class="hidden lg:hidden max-w-6xl mx-auto mt-2 glass-pill-nav rounded-2xl p-3 space-y-1 text-sm">
+      <a href="#experience" onclick="toggleMobileMenu()"
+        class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Experience</a>
       <a href="#craft" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Craft</a>
-      <a href="#architecture" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Architecture</a>
-      <a href="#platforms" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Platforms</a>
-      <a href="#membership" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Arc Pro</a>
+      <a href="#architecture" onclick="toggleMobileMenu()"
+        class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Architecture</a>
+      <a href="#platforms" onclick="toggleMobileMenu()"
+        class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Platforms</a>
+      <a href="#membership" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-indigo-500/10">Arc
+        Pro</a>
       <div class="grid grid-cols-2 gap-2 pt-1">
-        <button onclick="toggleMobileMenu(); openCommandPalette()" class="px-3 py-2 rounded-xl glass-elevated text-xs font-mono">⌘K Search</button>
-        <button onclick="toggleReduceMotion()" class="px-3 py-2 rounded-xl glass-elevated text-xs font-mono">Motion: <span id="mobileMotionState">On</span></button>
+        <button onclick="toggleMobileMenu(); openCommandPalette()"
+          class="px-3 py-2 rounded-xl glass-elevated text-xs font-mono">⌘K Search</button>
+        <button onclick="toggleReduceMotion()" class="px-3 py-2 rounded-xl glass-elevated text-xs font-mono">Motion:
+          <span id="mobileMotionState">On</span></button>
       </div>
     </div>
   </header>
@@ -456,7 +537,8 @@
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Hero Copy -->
         <div class="text-center max-w-4xl mx-auto space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-elevated text-[11px] font-mono tracking-wider text-muted">
+          <div
+            class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-elevated text-[11px] font-mono tracking-wider text-muted">
             <span class="w-2 h-2 rounded-full bg-emerald-400 presence-dot"></span>
             <span>DRAGON STUDIOS · V1.0 · WEB · DESKTOP · ANDROID</span>
           </div>
@@ -466,32 +548,33 @@
           </h1>
 
           <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-            Zero algorithmic feeds. Just close circles, <strong class="font-medium text-indigo-400">Living Spaces</strong>, <strong class="font-medium text-cyan-400">Space Memory</strong>, and <strong class="font-medium text-violet-400">Shared Projects</strong>—built to feel effortless on every screen.
+            Zero algorithmic feeds. Just close circles, <strong class="font-medium text-indigo-400">Living
+              Spaces</strong>, <strong class="font-medium text-cyan-400">Space Memory</strong>, and <strong
+              class="font-medium text-violet-400">Shared Projects</strong>—built to feel effortless on every screen.
           </p>
 
           <!-- Dual Magnetic CTAs -->
           <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <a href="https://arc-delta-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="magnetic-btn btn-beam-wrap active:scale-95">
+            <a href="https://arc-delta-ten.vercel.app" target="_blank" rel="noopener noreferrer"
+              class="magnetic-btn btn-beam-wrap active:scale-95">
               <span class="btn-beam-inner px-7 py-3.5 text-sm font-semibold flex items-center gap-2">
                 <span>Launch Arc Web</span>
-                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.2"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
               </span>
             </a>
 
-            <a
-              href="./downloads/ARC-Setup-1.0.0.exe"
-              download="ARC-Setup-1.0.0.exe"
-              onclick="showToast('Downloading ARC-Setup-1.0.0.exe...')"
-              class="magnetic-btn px-6 py-3.5 rounded-full text-sm font-semibold glass-surface hover:border-indigo-400/50 transition-all active:scale-95 flex items-center gap-2"
-            >
+            <a href="./downloads/ARC-Setup.exe" download="ARC-Setup.exe"
+              onclick="showToast('Downloading ARC-Setup.exe...')"
+              class="magnetic-btn px-6 py-3.5 rounded-full text-sm font-semibold glass-surface hover:border-indigo-400/50 transition-all active:scale-95 flex items-center gap-2">
               <span>Windows App (.exe)</span>
               <span class="text-xs font-mono text-indigo-400">↓</span>
             </a>
 
-            <button
-              onclick="openDownloadModal('android')"
-              class="magnetic-btn px-5 py-3.5 rounded-full text-sm font-medium glass-elevated hover:border-cyan-400/50 transition-all active:scale-95 text-muted hover:text-cyan-400"
-            >
+            <button onclick="openDownloadModal('android')"
+              class="magnetic-btn px-5 py-3.5 rounded-full text-sm font-medium glass-elevated hover:border-cyan-400/50 transition-all active:scale-95 text-muted hover:text-cyan-400">
               All Platforms
             </button>
           </div>
@@ -501,7 +584,9 @@
              PLAYABLE FLAGSHIP APP STAGE (DESKTOP + FLOATING ANDROID)
              ======================================================= -->
         <div class="mt-16 sm:mt-20 stage-perspective relative">
-          <div class="absolute -inset-3 bg-gradient-to-r from-[#6366F1]/25 via-[#38BDF8]/18 to-[#8B5CF6]/25 rounded-[2.4rem] blur-2xl opacity-80 pointer-events-none"></div>
+          <div
+            class="absolute -inset-3 bg-gradient-to-r from-[#6366F1]/25 via-[#38BDF8]/18 to-[#8B5CF6]/25 rounded-[2.4rem] blur-2xl opacity-80 pointer-events-none">
+          </div>
 
           <div class="stage-frame relative">
             <div class="glass-surface rounded-[2rem] overflow-hidden">
@@ -521,37 +606,57 @@
 
               <div class="grid grid-cols-1 lg:grid-cols-12">
                 <!-- Left Sidebar: Living Spaces & Online Friends -->
-                <div class="hidden lg:flex lg:col-span-3 flex-col justify-between p-4 border-r border-hairline bg-black/[0.03] dark:bg-white/[0.015]">
+                <div
+                  class="hidden lg:flex lg:col-span-3 flex-col justify-between p-4 border-r border-hairline bg-black/[0.03] dark:bg-white/[0.015]">
                   <div class="space-y-5">
                     <div>
                       <p class="text-[10px] font-mono uppercase tracking-widest text-dim px-2 mb-2">Living Spaces</p>
                       <div class="space-y-1 text-xs font-medium" id="stageSpaceList">
-                        <button onclick="selectStageSpace('launch-room')" id="ss-launch-room" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-indigo-500/15 text-indigo-400">
+                        <button onclick="selectStageSpace('launch-room')" id="ss-launch-room"
+                          class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-indigo-500/15 text-indigo-400">
                           <span># launch-room</span>
                           <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
                         </button>
-                        <button onclick="selectStageSpace('design-craft')" id="ss-design-craft" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-muted hover:bg-indigo-500/10 transition-colors">
+                        <button onclick="selectStageSpace('design-craft')" id="ss-design-craft"
+                          class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-muted hover:bg-indigo-500/10 transition-colors">
                           <span># design-craft</span>
                         </button>
-                        <button onclick="selectStageSpace('astrophotography')" id="ss-astrophotography" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-muted hover:bg-indigo-500/10 transition-colors">
+                        <button onclick="selectStageSpace('astrophotography')" id="ss-astrophotography"
+                          class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-muted hover:bg-indigo-500/10 transition-colors">
                           <span># astrophotography</span>
                         </button>
                       </div>
                     </div>
 
                     <div>
-                      <p class="text-[10px] font-mono uppercase tracking-widest text-dim px-2 mb-2">Close Circle · 4 Online</p>
+                      <p class="text-[10px] font-mono uppercase tracking-widest text-dim px-2 mb-2">Close Circle · 4
+                        Online</p>
                       <div class="space-y-2 px-1 text-xs">
                         <div class="flex items-center gap-2.5">
-                          <div class="relative"><div class="w-6 h-6 rounded-full bg-gradient-to-br from-[#6366F1] to-[#38BDF8] text-[9px] font-bold text-white flex items-center justify-center">DS</div><span class="w-2 h-2 rounded-full bg-emerald-400 border border-[#020204] absolute -bottom-0.5 -right-0.5"></span></div>
+                          <div class="relative">
+                            <div
+                              class="w-6 h-6 rounded-full bg-gradient-to-br from-[#6366F1] to-[#38BDF8] text-[9px] font-bold text-white flex items-center justify-center">
+                              DS</div><span
+                              class="w-2 h-2 rounded-full bg-emerald-400 border border-[#020204] absolute -bottom-0.5 -right-0.5"></span>
+                          </div>
                           <span class="font-medium">Founder</span>
                         </div>
                         <div class="flex items-center gap-2.5">
-                          <div class="relative"><div class="w-6 h-6 rounded-full bg-violet-600 text-[9px] font-bold text-white flex items-center justify-center">MK</div><span class="w-2 h-2 rounded-full bg-emerald-400 border border-[#020204] absolute -bottom-0.5 -right-0.5"></span></div>
+                          <div class="relative">
+                            <div
+                              class="w-6 h-6 rounded-full bg-violet-600 text-[9px] font-bold text-white flex items-center justify-center">
+                              MK</div><span
+                              class="w-2 h-2 rounded-full bg-emerald-400 border border-[#020204] absolute -bottom-0.5 -right-0.5"></span>
+                          </div>
                           <span class="text-muted">Maya</span>
                         </div>
                         <div class="flex items-center gap-2.5">
-                          <div class="relative"><div class="w-6 h-6 rounded-full bg-cyan-600 text-[9px] font-bold text-white flex items-center justify-center">AR</div><span class="w-2 h-2 rounded-full bg-emerald-400 border border-[#020204] absolute -bottom-0.5 -right-0.5"></span></div>
+                          <div class="relative">
+                            <div
+                              class="w-6 h-6 rounded-full bg-cyan-600 text-[9px] font-bold text-white flex items-center justify-center">
+                              AR</div><span
+                              class="w-2 h-2 rounded-full bg-emerald-400 border border-[#020204] absolute -bottom-0.5 -right-0.5"></span>
+                          </div>
                           <span class="text-muted">Arjun</span>
                         </div>
                       </div>
@@ -566,23 +671,28 @@
                 <!-- Center: Stories + Creation Card + Live Poll -->
                 <div class="lg:col-span-5 p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-hairline relative">
                   <!-- Story Viewer Overlay -->
-                  <div id="storyOverlay" class="hidden absolute inset-3 z-30 rounded-2xl bg-[#040407]/95 backdrop-blur-xl border border-indigo-500/40 p-5 flex-col justify-between text-white">
+                  <div id="storyOverlay"
+                    class="hidden absolute inset-3 z-30 rounded-2xl bg-[#040407]/95 backdrop-blur-xl border border-indigo-500/40 p-5 flex-col justify-between text-white">
                     <div>
                       <div class="w-full h-1 rounded-full bg-white/15 overflow-hidden mb-4">
                         <div id="storyProgressBar" class="h-full bg-gradient-to-r from-[#38BDF8] to-[#6366F1]"></div>
                       </div>
                       <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
-                          <div id="storyAvatar" class="w-8 h-8 rounded-full bg-[#6366F1] flex items-center justify-center text-xs font-bold">DS</div>
+                          <div id="storyAvatar"
+                            class="w-8 h-8 rounded-full bg-[#6366F1] flex items-center justify-center text-xs font-bold">
+                            DS</div>
                           <div>
                             <p id="storyAuthor" class="text-xs font-semibold">Founder</p>
                             <p class="text-[10px] text-zinc-400 font-mono">Just now · Close Circle</p>
                           </div>
                         </div>
-                        <button onclick="closeStory()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs">✕</button>
+                        <button onclick="closeStory()"
+                          class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs">✕</button>
                       </div>
                     </div>
-                    <div class="my-5 p-5 rounded-2xl bg-gradient-to-br from-indigo-950/90 via-slate-900 to-cyan-950/80 border border-white/10 text-center">
+                    <div
+                      class="my-5 p-5 rounded-2xl bg-gradient-to-br from-indigo-950/90 via-slate-900 to-cyan-950/80 border border-white/10 text-center">
                       <p id="storyText" class="font-display font-bold text-base"></p>
                     </div>
                     <div class="flex justify-between items-center text-[11px] text-zinc-400 font-mono">
@@ -593,20 +703,41 @@
 
                   <!-- Circular Friend Stories -->
                   <div class="flex items-center gap-3.5 overflow-x-auto pb-3.5 mb-4 border-b border-hairline">
-                    <button onclick="openStory('DS', 'Founder', 'Arc v1.0 is live across Web, Desktop & Android 🚀')" class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
-                      <div class="story-ring"><div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] to-[#38BDF8] flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">DS</div></div>
+                    <button onclick="openStory('DS', 'Founder', 'Arc v1.0 is live across Web, Desktop & Android 🚀')"
+                      class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
+                      <div class="story-ring">
+                        <div
+                          class="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] to-[#38BDF8] flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">
+                          DS</div>
+                      </div>
                       <span class="text-[10px] font-medium">Founder</span>
                     </button>
-                    <button onclick="openStory('MK', 'Maya', 'Stacked 48 frames of the Orion Nebula on a 50mm lens 🔭✨')" class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
-                      <div class="story-ring"><div class="w-11 h-11 rounded-full bg-gradient-to-br from-violet-600 to-indigo-500 flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">MK</div></div>
+                    <button
+                      onclick="openStory('MK', 'Maya', 'Stacked 48 frames of the Orion Nebula on a 50mm lens 🔭✨')"
+                      class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
+                      <div class="story-ring">
+                        <div
+                          class="w-11 h-11 rounded-full bg-gradient-to-br from-violet-600 to-indigo-500 flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">
+                          MK</div>
+                      </div>
                       <span class="text-[10px] text-muted">Maya</span>
                     </button>
-                    <button onclick="openStory('AR', 'Arjun', 'New GLSL orbital shader hitting a locked 120fps 🎮')" class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
-                      <div class="story-ring"><div class="w-11 h-11 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">AR</div></div>
+                    <button onclick="openStory('AR', 'Arjun', 'New GLSL orbital shader hitting a locked 120fps 🎮')"
+                      class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
+                      <div class="story-ring">
+                        <div
+                          class="w-11 h-11 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">
+                          AR</div>
+                      </div>
                       <span class="text-[10px] text-muted">Arjun</span>
                     </button>
-                    <button onclick="openStory('ZO', 'Zoe', 'Late-night synth session in #music-lab 🎧')" class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
-                      <div class="story-ring"><div class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">ZO</div></div>
+                    <button onclick="openStory('ZO', 'Zoe', 'Late-night synth session in #music-lab 🎧')"
+                      class="flex flex-col items-center gap-1 shrink-0 focus:outline-none">
+                      <div class="story-ring">
+                        <div
+                          class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-xs font-bold border-2 border-[#020204]">
+                          ZO</div>
+                      </div>
                       <span class="text-[10px] text-muted">Zoe</span>
                     </button>
                   </div>
@@ -615,7 +746,9 @@
                   <div class="glass-elevated rounded-2xl p-3.5 space-y-3">
                     <div class="flex items-center justify-between">
                       <div class="flex items-center gap-2">
-                        <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-[#6366F1] to-[#38BDF8] flex items-center justify-center text-white text-[10px] font-bold">DS</div>
+                        <div
+                          class="w-7 h-7 rounded-full bg-gradient-to-tr from-[#6366F1] to-[#38BDF8] flex items-center justify-center text-white text-[10px] font-bold">
+                          DS</div>
                         <div>
                           <span class="text-xs font-semibold">Dragon Studios</span>
                           <p class="text-[10px] text-dim font-mono">@founder · 2m ago</p>
@@ -624,27 +757,32 @@
                       <span class="text-[10px] font-mono text-cyan-400">Double-tap ✦</span>
                     </div>
 
-                    <div
-                      id="creationVisual"
+                    <div id="creationVisual"
                       ondblclick="triggerBurst(event, 'creationVisual', 'heroBurstLayer', 'heroUpvoteNum')"
-                      class="relative h-32 rounded-xl overflow-hidden cursor-pointer select-none border border-hairline bg-gradient-to-br from-[#080D22] via-[#121134] to-[#061D2E] flex flex-col items-center justify-center p-4 text-center"
-                    >
+                      class="relative h-32 rounded-xl overflow-hidden cursor-pointer select-none border border-hairline bg-gradient-to-br from-[#080D22] via-[#121134] to-[#061D2E] flex flex-col items-center justify-center p-4 text-center">
                       <div id="heroBurstLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-                      <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_50%_0%,#38BDF8,transparent_60%)]"></div>
-                      <span class="relative z-10 text-[10px] font-mono uppercase tracking-widest text-cyan-400 mb-1">Following-Only Feed</span>
-                      <p class="relative z-10 font-display font-bold text-sm sm:text-base text-white">Arc v1.0 Obsidian &amp; Micro-Physics</p>
-                      <p class="relative z-10 text-[10px] text-slate-300/80 mt-0.5">Double-click for radial shockwave + glass chime</p>
+                      <div
+                        class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_50%_0%,#38BDF8,transparent_60%)]">
+                      </div>
+                      <span
+                        class="relative z-10 text-[10px] font-mono uppercase tracking-widest text-cyan-400 mb-1">Following-Only
+                        Feed</span>
+                      <p class="relative z-10 font-display font-bold text-sm sm:text-base text-white">Arc v1.0 Obsidian
+                        &amp; Micro-Physics</p>
+                      <p class="relative z-10 text-[10px] text-slate-300/80 mt-0.5">Double-click for radial shockwave +
+                        glass chime</p>
                     </div>
 
                     <!-- Interactive Poll -->
                     <div id="heroPoll" class="space-y-1.5"></div>
 
                     <div class="flex items-center justify-between pt-2 border-t border-hairline text-xs">
-                      <button
-                        onclick="triggerBurst(event, 'creationVisual', 'heroBurstLayer', 'heroUpvoteNum', true)"
-                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-400 font-semibold transition-all active:scale-95"
-                      >
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+                      <button onclick="triggerBurst(event, 'creationVisual', 'heroBurstLayer', 'heroUpvoteNum', true)"
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-400 font-semibold transition-all active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4"
+                          viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                        </svg>
                         <span id="heroUpvoteNum">248</span>
                       </button>
                       <span class="text-[10px] text-dim font-mono">Preserved in Space Memory</span>
@@ -653,7 +791,8 @@
                 </div>
 
                 <!-- Right: Live Realtime Chat -->
-                <div class="lg:col-span-4 p-4 sm:p-5 flex flex-col justify-between bg-black/[0.025] dark:bg-white/[0.015]">
+                <div
+                  class="lg:col-span-4 p-4 sm:p-5 flex flex-col justify-between bg-black/[0.025] dark:bg-white/[0.015]">
                   <div>
                     <div class="flex items-center justify-between pb-3 mb-3 border-b border-hairline">
                       <div class="flex items-center gap-1.5">
@@ -666,14 +805,12 @@
                     <div id="heroChatList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
                   </div>
 
-                  <form onsubmit="sendHeroChat(event)" class="mt-4 pt-3 border-t border-hairline flex items-center gap-2">
-                    <input
-                      id="heroChatInput"
-                      type="text"
-                      placeholder="Send a live message..."
-                      class="flex-1 px-3 py-2 rounded-xl text-xs glass-elevated focus:outline-none focus:ring-1 focus:ring-indigo-500"
-                    />
-                    <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90 transition-all active:scale-95">
+                  <form onsubmit="sendHeroChat(event)"
+                    class="mt-4 pt-3 border-t border-hairline flex items-center gap-2">
+                    <input id="heroChatInput" type="text" placeholder="Send a live message..."
+                      class="flex-1 px-3 py-2 rounded-xl text-xs glass-elevated focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+                    <button type="submit"
+                      class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90 transition-all active:scale-95">
                       Send
                     </button>
                   </form>
@@ -682,7 +819,8 @@
             </div>
 
             <!-- Overlapping Floating Android Phone Mockup -->
-            <div class="hidden xl:block absolute -bottom-9 -right-5 w-60 glass-surface rounded-[1.9rem] p-3.5 border border-indigo-400/30 shadow-2xl">
+            <div
+              class="hidden xl:block absolute -bottom-9 -right-5 w-60 glass-surface rounded-[1.9rem] p-3.5 border border-indigo-400/30 shadow-2xl">
               <div class="w-12 h-1 rounded-full bg-zinc-500/40 mx-auto mb-3"></div>
               <div class="flex items-center justify-between text-[10px] font-mono text-dim mb-2">
                 <span>Arc Android</span>
@@ -691,7 +829,8 @@
               <div class="glass-elevated rounded-xl p-2.5 space-y-2">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-1.5">
-                    <span class="w-5 h-5 rounded-full bg-gradient-to-br from-[#6366F1] to-[#38BDF8] text-[9px] text-white font-bold flex items-center justify-center">DS</span>
+                    <span
+                      class="w-5 h-5 rounded-full bg-gradient-to-br from-[#6366F1] to-[#38BDF8] text-[9px] text-white font-bold flex items-center justify-center">DS</span>
                     <span class="text-[11px] font-semibold">Contribution</span>
                   </div>
                   <span class="text-[9px] font-mono text-cyan-400">Synced</span>
@@ -716,25 +855,25 @@
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] mt-2 mb-4">
           Tactile polish you can <span class="editorial-italic text-[1.1em]">touch.</span>
         </h2>
-        <p class="text-muted text-sm sm:text-base">Don't just read about Arc's craft—physically test our micro-physics, dual-surface themes, and zero-noise signal right here.</p>
+        <p class="text-muted text-sm sm:text-base">Don't just read about Arc's craft—physically test our micro-physics,
+          dual-surface themes, and zero-noise signal right here.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Sensory Card 1: Double-Tap Physics Pad -->
-        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex items-center justify-between mb-3">
               <span class="text-[11px] font-mono text-indigo-400">01 · MICRO-PHYSICS</span>
               <span class="text-xs font-mono text-cyan-400">▲ <span id="padUpvoteNum">108</span></span>
             </div>
             <h3 class="font-display font-bold text-lg mb-1">Double-Tap Physics</h3>
-            <p class="text-xs text-muted mb-4">Tap or double-tap the pad to feel the Indigo shockwave and spring-physics particle sparks.</p>
+            <p class="text-xs text-muted mb-4">Tap or double-tap the pad to feel the Indigo shockwave and spring-physics
+              particle sparks.</p>
 
-            <div
-              id="sensoryPad"
-              onclick="triggerBurst(event, 'sensoryPad', 'padBurstLayer', 'padUpvoteNum')"
-              class="relative h-32 rounded-2xl glass-elevated border border-indigo-500/25 cursor-pointer select-none overflow-hidden flex flex-col items-center justify-center text-center hover:border-indigo-400/60 transition-colors"
-            >
+            <div id="sensoryPad" onclick="triggerBurst(event, 'sensoryPad', 'padBurstLayer', 'padUpvoteNum')"
+              class="relative h-32 rounded-2xl glass-elevated border border-indigo-500/25 cursor-pointer select-none overflow-hidden flex flex-col items-center justify-center text-center hover:border-indigo-400/60 transition-colors">
               <div id="padBurstLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
               <span class="relative z-10 text-xl mb-1">✦</span>
               <span class="relative z-10 text-xs font-mono text-muted">Tap anywhere on pad</span>
@@ -743,22 +882,27 @@
         </div>
 
         <!-- Sensory Card 2: Dual-Surface Craft -->
-        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex items-center justify-between mb-3">
               <span class="text-[11px] font-mono text-cyan-400">02 · DUAL-SURFACE</span>
-              <span id="craftThemeBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400">Obsidian</span>
+              <span id="craftThemeBadge"
+                class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400">Obsidian</span>
             </div>
             <h3 class="font-display font-bold text-lg mb-1">Dual-Surface Craft</h3>
-            <p class="text-xs text-muted mb-4">Switch instantly between Pure Black Obsidian for night focus and Warm Cream Editorial for daylight clarity.</p>
+            <p class="text-xs text-muted mb-4">Switch instantly between Pure Black Obsidian for night focus and Warm
+              Cream Editorial for daylight clarity.</p>
 
             <div class="grid grid-cols-2 gap-2.5">
-              <button onclick="setTheme(true)" class="p-3.5 rounded-2xl bg-[#050508] text-white border border-white/15 hover:border-indigo-400 text-left transition-all">
+              <button onclick="setTheme(true)"
+                class="p-3.5 rounded-2xl bg-[#050508] text-white border border-white/15 hover:border-indigo-400 text-left transition-all">
                 <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#6366F1] to-[#38BDF8] mb-2"></div>
                 <p class="text-xs font-semibold">Obsidian</p>
                 <p class="text-[10px] font-mono text-zinc-400">#020204</p>
               </button>
-              <button onclick="setTheme(false)" class="p-3.5 rounded-2xl bg-[#F7F4EE] text-[#111114] border border-black/15 hover:border-indigo-500 text-left transition-all">
+              <button onclick="setTheme(false)"
+                class="p-3.5 rounded-2xl bg-[#F7F4EE] text-[#111114] border border-black/15 hover:border-indigo-500 text-left transition-all">
                 <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#6366F1] to-[#38BDF8] mb-2"></div>
                 <p class="text-xs font-semibold">Warm Cream</p>
                 <p class="text-[10px] font-mono text-zinc-500">#F7F4EE</p>
@@ -768,16 +912,22 @@
         </div>
 
         <!-- Sensory Card 3: Zero-Noise Signal -->
-        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex items-center justify-between mb-3">
               <span class="text-[11px] font-mono text-violet-400">03 · SIGNAL CLARITY</span>
-              <button onclick="toggleSignalMode()" id="signalToggleBtn" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 hover:opacity-80">Arc Signal</button>
+              <button onclick="toggleSignalMode()" id="signalToggleBtn"
+                class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 hover:opacity-80">Arc
+                Signal</button>
             </div>
             <h3 class="font-display font-bold text-lg mb-1">Zero-Noise Signal</h3>
-            <p class="text-xs text-muted mb-4">Compare cluttered algorithmic feeds against Arc's calm, chronological Following-Only stream.</p>
+            <p class="text-xs text-muted mb-4">Compare cluttered algorithmic feeds against Arc's calm, chronological
+              Following-Only stream.</p>
 
-            <div id="signalPreview" class="h-32 rounded-2xl glass-elevated p-3 flex flex-col justify-center gap-2 overflow-hidden transition-all"></div>
+            <div id="signalPreview"
+              class="h-32 rounded-2xl glass-elevated p-3 flex flex-col justify-center gap-2 overflow-hidden transition-all">
+            </div>
           </div>
         </div>
       </div>
@@ -792,13 +942,16 @@
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] mt-2 mb-4">
           Engineered for <span class="editorial-italic text-[1.1em]">depth,</span> not noise.
         </h2>
-        <p class="text-muted text-sm sm:text-base">Every surface inside Arc turns casual hangouts into preserved knowledge and shipped creations.</p>
+        <p class="text-muted text-sm sm:text-base">Every surface inside Arc turns casual hangouts into preserved
+          knowledge and shipped creations.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- CARD 1: Living Spaces (Channels + Expandable Reply Threads + Pinned Files Drawer) -->
-        <div class="lg:col-span-7 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div
+          class="lg:col-span-7 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
@@ -807,36 +960,45 @@
               </div>
               <div class="flex items-center gap-1.5">
                 <div class="flex items-center gap-1 p-1 rounded-xl glass-elevated text-xs font-mono">
-                  <button onclick="switchChannel('general')" id="ch-general" class="px-2.5 py-1 rounded-lg bg-[#6366F1] text-white">#general</button>
-                  <button onclick="switchChannel('design-crit')" id="ch-design-crit" class="px-2.5 py-1 rounded-lg text-muted">#design-crit</button>
+                  <button onclick="switchChannel('general')" id="ch-general"
+                    class="px-2.5 py-1 rounded-lg bg-[#6366F1] text-white">#general</button>
+                  <button onclick="switchChannel('design-crit')" id="ch-design-crit"
+                    class="px-2.5 py-1 rounded-lg text-muted">#design-crit</button>
                 </div>
-                <button onclick="togglePinnedDrawer()" class="px-2.5 py-1.5 rounded-xl glass-elevated text-[11px] font-mono text-cyan-400 hover:border-cyan-400/50 transition-colors">
+                <button onclick="togglePinnedDrawer()"
+                  class="px-2.5 py-1.5 rounded-xl glass-elevated text-[11px] font-mono text-cyan-400 hover:border-cyan-400/50 transition-colors">
                   📌 Files
                 </button>
               </div>
             </div>
 
             <!-- Collapsible Pinned Files Drawer -->
-            <div id="pinnedDrawer" class="hidden mb-3 p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-xs space-y-1.5">
+            <div id="pinnedDrawer"
+              class="hidden mb-3 p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-xs space-y-1.5">
               <div class="flex items-center justify-between text-[10px] font-mono text-cyan-400">
                 <span>PINNED CHANNEL FILES</span>
                 <button onclick="togglePinnedDrawer()">✕</button>
               </div>
-              <div class="flex items-center justify-between"><span>📄 arc_design_tokens_v1.fig</span><span class="font-mono text-[10px] text-dim">4.2 MB</span></div>
-              <div class="flex items-center justify-between"><span>📄 supabase_rls_schema.sql</span><span class="font-mono text-[10px] text-dim">18 KB</span></div>
+              <div class="flex items-center justify-between"><span>📄 arc_design_tokens_v1.fig</span><span
+                  class="font-mono text-[10px] text-dim">4.2 MB</span></div>
+              <div class="flex items-center justify-between"><span>📄 supabase_rls_schema.sql</span><span
+                  class="font-mono text-[10px] text-dim">18 KB</span></div>
             </div>
 
             <div id="channelFeed" class="space-y-3"></div>
           </div>
 
-          <div class="relative z-10 mt-5 pt-3 border-t border-hairline flex items-center justify-between text-[11px] font-mono text-dim">
+          <div
+            class="relative z-10 mt-5 pt-3 border-t border-hairline flex items-center justify-between text-[11px] font-mono text-dim">
             <span>Click reply count to expand thread</span>
             <span class="text-emerald-400">● Realtime Presence</span>
           </div>
         </div>
 
         <!-- CARD 2: Shared Projects (Milestones + Kanban Board) -->
-        <div class="lg:col-span-5 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div
+          class="lg:col-span-5 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex items-center justify-between gap-2 mb-4">
               <div>
@@ -844,8 +1006,10 @@
                 <p class="text-xs text-muted mt-0.5">Weekend 2D Space Game</p>
               </div>
               <div class="flex items-center gap-1 p-1 rounded-xl glass-elevated text-[11px] font-mono">
-                <button onclick="setProjectView('milestones')" id="view-milestones" class="px-2.5 py-1 rounded-lg bg-[#6366F1] text-white">Milestones</button>
-                <button onclick="setProjectView('kanban')" id="view-kanban" class="px-2.5 py-1 rounded-lg text-muted">Kanban</button>
+                <button onclick="setProjectView('milestones')" id="view-milestones"
+                  class="px-2.5 py-1 rounded-lg bg-[#6366F1] text-white">Milestones</button>
+                <button onclick="setProjectView('kanban')" id="view-kanban"
+                  class="px-2.5 py-1 rounded-lg text-muted">Kanban</button>
               </div>
             </div>
 
@@ -854,37 +1018,41 @@
               <span id="projPct" class="text-cyan-400 font-semibold">50%</span>
             </div>
             <div class="w-full h-2 rounded-full glass-elevated overflow-hidden mb-5">
-              <div id="projBar" class="h-full rounded-full bg-gradient-to-r from-[#6366F1] via-[#38BDF8] to-violet-500 transition-all duration-500 ease-out" style="width: 50%"></div>
+              <div id="projBar"
+                class="h-full rounded-full bg-gradient-to-r from-[#6366F1] via-[#38BDF8] to-violet-500 transition-all duration-500 ease-out"
+                style="width: 50%"></div>
             </div>
 
             <div id="projectContainer"></div>
           </div>
 
-          <p id="projectHint" class="relative z-10 mt-4 pt-3 border-t border-hairline text-[11px] font-mono text-dim">Click any task to toggle completion</p>
+          <p id="projectHint" class="relative z-10 mt-4 pt-3 border-t border-hairline text-[11px] font-mono text-dim">
+            Click any task to toggle completion</p>
         </div>
 
         <!-- CARD 3: Space Memory (Live Search + Clickable [[Backlinks]]) -->
-        <div class="lg:col-span-6 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div class="lg:col-span-6 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
               <div>
                 <h3 class="font-display font-bold text-xl">Space Memory</h3>
-                <p class="text-xs text-muted mt-0.5">Permanent knowledge archive with clickable <span class="font-mono text-cyan-400">[[backlinks]]</span></p>
+                <p class="text-xs text-muted mt-0.5">Permanent knowledge archive with clickable <span
+                    class="font-mono text-cyan-400">[[backlinks]]</span></p>
               </div>
-              <button onclick="openCommandPalette()" class="px-2.5 py-1 rounded-lg glass-elevated text-[11px] font-mono text-dim hover:text-cyan-400">⌘K</button>
+              <button onclick="openCommandPalette()"
+                class="px-2.5 py-1 rounded-lg glass-elevated text-[11px] font-mono text-dim hover:text-cyan-400">⌘K</button>
             </div>
 
             <div class="relative mb-4">
-              <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-dim" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+              <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-dim" fill="none" stroke="currentColor"
+                stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
               </svg>
-              <input
-                id="memoryQuery"
-                type="text"
-                oninput="renderMemory()"
+              <input id="memoryQuery" type="text" oninput="renderMemory()"
                 placeholder="Search guides, snippets, or click a [[backlink]]..."
-                class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs glass-elevated focus:outline-none focus:ring-1 focus:ring-indigo-500"
-              />
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs glass-elevated focus:outline-none focus:ring-1 focus:ring-indigo-500" />
             </div>
 
             <div id="memoryResults" class="space-y-2.5"></div>
@@ -892,7 +1060,9 @@
         </div>
 
         <!-- CARD 4: Arc AI Companion (Personality Selector + Curiosity Drop) -->
-        <div class="lg:col-span-6 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div
+          class="lg:col-span-6 spotlight-card tilt-card glass-surface rounded-3xl p-6 reveal flex flex-col justify-between"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
               <div>
@@ -908,7 +1078,8 @@
             <!-- Dynamic Curiosity Drop Card -->
             <div class="glass-elevated rounded-2xl p-4 space-y-1.5">
               <div class="flex items-center justify-between">
-                <span id="dropPersonaTag" class="text-[10px] font-mono uppercase tracking-wider text-cyan-400">Curious Explorer</span>
+                <span id="dropPersonaTag" class="text-[10px] font-mono uppercase tracking-wider text-cyan-400">Curious
+                  Explorer</span>
                 <span class="text-[10px] font-mono text-dim">Astrophotography</span>
               </div>
               <h4 id="dropHeadline" class="font-display font-bold text-base"></h4>
@@ -918,10 +1089,8 @@
 
           <div class="relative z-10 mt-4 pt-3 border-t border-hairline flex items-center justify-between">
             <span class="text-[11px] font-mono text-dim">Interest-driven · Zero spam</span>
-            <button
-              onclick="turnIntoProjectToast()"
-              class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90 transition-all active:scale-95"
-            >
+            <button onclick="turnIntoProjectToast()"
+              class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90 transition-all active:scale-95">
               ✦ Turn into Project
             </button>
           </div>
@@ -939,56 +1108,69 @@
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] mt-2 mb-4">
           One Backend. <span class="editorial-italic text-[1.1em]">Every</span> Screen.
         </h2>
-        <p class="text-muted text-sm sm:text-base">Engineered natively for Web, Desktop, and Android—synced in milliseconds via Supabase.</p>
+        <p class="text-muted text-sm sm:text-base">Engineered natively for Web, Desktop, and Android—synced in
+          milliseconds via Supabase.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-7 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-7 reveal flex flex-col justify-between"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex items-center justify-between mb-6">
-              <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400 font-mono text-xs font-semibold">WEB</div>
-              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400">Next.js · Vercel</span>
+              <div
+                class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400 font-mono text-xs font-semibold">
+                WEB</div>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400">Next.js ·
+                Vercel</span>
             </div>
             <h3 class="font-display font-bold text-xl mb-2">Arc for Web</h3>
-            <p class="text-sm text-muted leading-relaxed mb-6">Instant App Router web client with Google &amp; Microsoft OAuth, full theme adaptation, and zero install friction.</p>
+            <p class="text-sm text-muted leading-relaxed mb-6">Instant App Router web client with Google &amp; Microsoft
+              OAuth, full theme adaptation, and zero install friction.</p>
           </div>
-          <a href="https://arc-delta-ten.vercel.app" target="_blank" rel="noopener noreferrer" onclick="playSound('chime')" class="relative z-10 block text-center w-full py-3 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90 transition-all">
+          <a href="https://arc-delta-ten.vercel.app" target="_blank" rel="noopener noreferrer"
+            onclick="playSound('chime')"
+            class="relative z-10 block text-center w-full py-3 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90 transition-all">
             Launch Web App →
           </a>
         </div>
 
-        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-7 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-7 reveal flex flex-col justify-between"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex items-center justify-between mb-6">
-              <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-400 font-mono text-xs font-semibold">APP</div>
-              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-400">Windows .exe</span>
+              <div
+                class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-400 font-mono text-xs font-semibold">
+                APP</div>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-400">Windows
+                .exe</span>
             </div>
             <h3 class="font-display font-bold text-xl mb-2">Arc for Desktop</h3>
-            <p class="text-sm text-muted leading-relaxed mb-6">Native Windows desktop app with instant startup, Pure Black frame, and global <span class="font-mono text-xs">⌘K</span> search. macOS &amp; Linux coming soon.</p>
-            <p class="text-sm text-muted leading-relaxed mb-6">Native Windows desktop app with instant startup, Pure Black frame, and global <span class="font-mono text-xs">⌘K</span> search.</p>
+            <p class="text-sm text-muted leading-relaxed mb-6">Native Windows desktop app with instant startup, Pure
+              Black frame, and global <span class="font-mono text-xs">⌘K</span> search.</p>
           </div>
-          <button onclick="openDownloadModal('desktop')" class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-violet-400/50 transition-colors">
-            Download Desktop
-          </button>
-          <a href="./downloads/ARC-Setup-1.0.0.exe" download="ARC-Setup-1.0.0.exe" onclick="showToast('Downloading ARC-Setup-1.0.0.exe...')" class="relative z-10 block text-center w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-violet-400/50 transition-colors">
+          <a href="./downloads/ARC-Setup.exe" download="ARC-Setup.exe"
+            onclick="showToast('Downloading ARC-Setup.exe...')"
+            class="relative z-10 block text-center w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-violet-400/50 transition-colors">
             Download Windows (.exe) ↓
           </a>
         </div>
 
-        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-7 reveal flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div class="spotlight-card tilt-card glass-surface rounded-3xl p-7 reveal flex flex-col justify-between"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex items-center justify-between mb-6">
-              <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-400 font-mono text-xs font-semibold">APK</div>
-              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400">Kotlin Native</span>
-              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400">Android .apk</span>
+              <div
+                class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-400 font-mono text-xs font-semibold">
+                APK</div>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400">Android
+                .apk</span>
             </div>
             <h3 class="font-display font-bold text-xl mb-2">Arc for Android</h3>
-            <p class="text-sm text-muted leading-relaxed mb-6">Pure Kotlin &amp; Jetpack Compose architecture engineered for 120Hz fluidity, spring-physics chat, and effortless circles.</p>
+            <p class="text-sm text-muted leading-relaxed mb-6">Pure Kotlin &amp; Jetpack Compose architecture engineered
+              for 120Hz fluidity, spring-physics chat, and effortless circles.</p>
           </div>
-          <button onclick="openDownloadModal('android')" class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-cyan-400/50 transition-colors">
-            Join Android Beta
-          </button>
-          <a href="./downloads/ARC.apk" download="ARC.apk" onclick="showToast('Downloading ARC.apk...')" class="relative z-10 block text-center w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-cyan-400/50 transition-colors">
+          <a href="./downloads/ARC.apk" download="ARC.apk" onclick="showToast('Downloading ARC.apk...')"
+            class="relative z-10 block text-center w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-cyan-400/50 transition-colors">
             Download Android (.apk) ↓
           </a>
         </div>
@@ -1004,11 +1186,13 @@
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] mt-2 mb-4">
           Free for friends. <span class="editorial-italic text-[1.1em]">Optional</span> craft.
         </h2>
-        <p class="text-muted text-sm sm:text-base">Core chatting, Following feeds, and Living Spaces stay free forever—no paywalls between you and your circle.</p>
+        <p class="text-muted text-sm sm:text-base">Core chatting, Following feeds, and Living Spaces stay free
+          forever—no paywalls between you and your circle.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
-        <div class="spotlight-card glass-surface rounded-3xl p-8 flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div class="spotlight-card glass-surface rounded-3xl p-8 flex flex-col justify-between"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
               <span class="text-xs font-mono uppercase tracking-wider text-muted">Arc Core</span>
@@ -1019,52 +1203,71 @@
               <span class="text-xs text-dim font-mono">/ month</span>
             </div>
             <ul class="space-y-3 text-sm text-muted mb-8">
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Following-Only Feed &amp; 24h Stories</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Unlimited 1-on-1 DMs &amp; Living Spaces</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Up to 3 active Shared Projects per Space</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Daily Arc AI Curiosity Drops</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Web, Desktop &amp; Android sync</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Following-Only Feed &amp;
+                24h Stories</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Unlimited 1-on-1 DMs &amp;
+                Living Spaces</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Up to 3 active Shared
+                Projects per Space</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Daily Arc AI Curiosity Drops
+              </li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Web, Desktop &amp; Android
+                sync</li>
             </ul>
           </div>
-          <button onclick="openDownloadModal('web')" class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-indigo-400/50 transition-colors">
+          <button onclick="openDownloadModal('web')"
+            class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold glass-elevated hover:border-indigo-400/50 transition-colors">
             Start Free on Arc
           </button>
         </div>
 
-        <div class="spotlight-card glass-surface rounded-3xl p-8 border-indigo-500/35 flex flex-col justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+        <div class="spotlight-card glass-surface rounded-3xl p-8 border-indigo-500/35 flex flex-col justify-between"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
           <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
               <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Arc Pro</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-400">Power Craft</span>
+              <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-400">Power
+                Craft</span>
             </div>
             <div class="flex items-baseline gap-1 mb-6">
               <span class="font-display font-extrabold text-4xl">$3.99</span>
               <span class="text-xs text-dim font-mono">/ month</span>
             </div>
             <ul class="space-y-3 text-sm text-muted mb-8">
-              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Everything in Arc Core, forever</li>
-              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> HD video uploads &amp; larger project files</li>
-              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Unlimited Space Memory &amp; Shared Projects</li>
-              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Unlimited <span class="font-mono text-xs">@arc</span> AI Companion prompts</li>
-              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Custom profile flair, animated rings &amp; badge</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Everything in Arc Core, forever
+              </li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> HD video uploads &amp; larger
+                project files</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Unlimited Space Memory &amp;
+                Shared Projects</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Unlimited <span
+                  class="font-mono text-xs">@arc</span> AI Companion prompts</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✦</span> Custom profile flair, animated
+                rings &amp; badge</li>
             </ul>
           </div>
-          <button onclick="playSound('chime'); showToast('Arc Pro launches in v1.5 — enjoy everything free in v1.0!')" class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#6366F1] to-[#38BDF8] hover:opacity-95 transition-opacity">
+          <button onclick="playSound('chime'); showToast('Arc Pro launches in v1.5 — enjoy everything free in v1.0!')"
+            class="relative z-10 w-full py-3 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#6366F1] to-[#38BDF8] hover:opacity-95 transition-opacity">
             Coming in v1.5
           </button>
         </div>
       </div>
 
       <!-- Space Boosts Callout -->
-      <div class="mt-6 glass-surface rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 reveal">
+      <div
+        class="mt-6 glass-surface rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 reveal">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-400">⚡</div>
+          <div
+            class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-400">
+            ⚡</div>
           <div>
             <p class="font-display font-bold text-sm">Space Boosts — Group-Funded Upgrades</p>
-            <p class="text-xs text-muted">Pool together with friends to unlock custom vanity invite links, HD Space audio, and AI thread recaps for your entire Living Space.</p>
+            <p class="text-xs text-muted">Pool together with friends to unlock custom vanity invite links, HD Space
+              audio, and AI thread recaps for your entire Living Space.</p>
           </div>
         </div>
-        <span class="text-[11px] font-mono px-3 py-1 rounded-full glass-elevated text-cyan-400 shrink-0">Launching v1.5</span>
+        <span class="text-[11px] font-mono px-3 py-1 rounded-full glass-elevated text-cyan-400 shrink-0">Launching
+          v1.5</span>
       </div>
     </section>
 
@@ -1074,20 +1277,28 @@
     <section id="manifesto" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
       <div class="glass-surface rounded-[2rem] p-8 sm:p-12 relative overflow-hidden reveal">
         <div class="flex flex-col sm:flex-row gap-6 sm:gap-8">
-          <div class="hidden sm:block w-1 shrink-0 rounded-full bg-gradient-to-b from-[#38BDF8] via-[#6366F1] to-[#8B5CF6] shadow-[0_0_24px_rgba(99,102,241,0.75)]"></div>
+          <div
+            class="hidden sm:block w-1 shrink-0 rounded-full bg-gradient-to-b from-[#38BDF8] via-[#6366F1] to-[#8B5CF6] shadow-[0_0_24px_rgba(99,102,241,0.75)]">
+          </div>
 
           <div class="space-y-5">
-            <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full glass-elevated text-[11px] font-mono uppercase tracking-widest text-indigo-400">
+            <div
+              class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full glass-elevated text-[11px] font-mono uppercase tracking-widest text-indigo-400">
               <span>🐉</span>
               <span>Dragon Studios · Founder’s Manifesto</span>
             </div>
 
             <h2 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight tracking-[-0.03em]">
-              Social media stopped feeling like hanging out with friends. So we built a <span class="editorial-italic text-[1.12em]">quieter</span> home.
+              Social media stopped feeling like hanging out with friends. So we built a <span
+                class="editorial-italic text-[1.12em]">quieter</span> home.
             </h2>
 
             <p class="text-sm sm:text-base text-muted leading-relaxed">
-              Modern feeds are engineered to keep you scrolling past strangers. At <strong class="text-indigo-400 font-semibold">Dragon Studios</strong>, we built <strong class="text-cyan-400 font-semibold">Arc</strong> with relentless determination across Web, Desktop, and Android—so close circles can talk in real time, preserve their best ideas in Space Memory, and ship Shared Projects together without algorithmic noise or vanity metrics.
+              Modern feeds are engineered to keep you scrolling past strangers. At <strong
+                class="text-indigo-400 font-semibold">Dragon Studios</strong>, we built <strong
+                class="text-cyan-400 font-semibold">Arc</strong> with relentless determination across Web, Desktop, and
+              Android—so close circles can talk in real time, preserve their best ideas in Space Memory, and ship Shared
+              Projects together without algorithmic noise or vanity metrics.
             </p>
 
             <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
@@ -1112,24 +1323,30 @@
       <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8">
         <div class="flex items-center gap-2.5">
           <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 52 C17 29, 24 11, 32 9 C40 7, 47 23, 52 52" stroke="url(#arcNavGradA)" stroke-width="6.5" stroke-linecap="round" />
-            <path d="M17 45 C24 35, 37 36, 46 25 C50 20, 46 12, 37 13" stroke="url(#arcNavGradB)" stroke-width="5.2" stroke-linecap="round" />
+            <path d="M12 52 C17 29, 24 11, 32 9 C40 7, 47 23, 52 52" stroke="url(#arcNavGradA)" stroke-width="6.5"
+              stroke-linecap="round" />
+            <path d="M17 45 C24 35, 37 36, 46 25 C50 20, 46 12, 37 13" stroke="url(#arcNavGradB)" stroke-width="5.2"
+              stroke-linecap="round" />
           </svg>
           <span class="font-display font-extrabold text-lg tracking-[0.18em]">ARC</span>
           <span class="text-xs text-dim font-mono">by Dragon Studios</span>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-muted">
-          <button onclick="openCommandPalette()" class="hover:text-cyan-400 transition-colors font-mono">⌘K Palette</button>
-          <button onclick="openLegalModal('privacy')" class="hover:text-indigo-400 transition-colors">Privacy Policy</button>
+          <button onclick="openCommandPalette()" class="hover:text-cyan-400 transition-colors font-mono">⌘K
+            Palette</button>
+          <button onclick="openLegalModal('privacy')" class="hover:text-indigo-400 transition-colors">Privacy
+            Policy</button>
           <button onclick="openLegalModal('terms')" class="hover:text-indigo-400 transition-colors">Terms</button>
-          <button onclick="openLegalModal('delete')" class="hover:text-rose-400 transition-colors">Delete Account</button>
+          <button onclick="openLegalModal('delete')" class="hover:text-rose-400 transition-colors">Delete
+            Account</button>
         </div>
       </div>
 
       <!-- Oversized Subtle Glowing ARC Watermark -->
       <div class="select-none pointer-events-none text-center my-2 relative">
-        <span class="font-display font-extrabold text-[23vw] sm:text-[170px] leading-none tracking-[0.22em] text-black/[0.035] dark:text-white/[0.03] drop-shadow-[0_0_40px_rgba(99,102,241,0.18)]">ARC</span>
+        <span
+          class="font-display font-extrabold text-[23vw] sm:text-[170px] leading-none tracking-[0.22em] text-black/[0.035] dark:text-white/[0.03] drop-shadow-[0_0_40px_rgba(99,102,241,0.18)]">ARC</span>
       </div>
 
       <p class="text-center text-xs text-dim font-mono mt-4">© 2026 Dragon Studios. All rights reserved.</p>
@@ -1139,7 +1356,8 @@
   <!-- =========================================================
        TOAST NOTIFICATION
        ========================================================= -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl glass-surface border border-indigo-500/40 text-xs font-medium shadow-2xl">
+  <div id="toast"
+    class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl glass-surface border border-indigo-500/40 text-xs font-medium shadow-2xl">
     <span class="text-cyan-400">✦</span>
     <span id="toastMessage"></span>
   </div>
@@ -1147,11 +1365,16 @@
   <!-- =========================================================
        ⌘K GLOBAL COMMAND PALETTE MODAL
        ========================================================= -->
-  <div id="cmdModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 p-4 bg-black/75 backdrop-blur-md" onclick="if(event.target===this) closeModal('cmdModal')">
+  <div id="cmdModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 p-4 bg-black/75 backdrop-blur-md"
+    onclick="if(event.target===this) closeModal('cmdModal')">
     <div class="w-full max-w-lg glass-surface rounded-3xl overflow-hidden shadow-2xl">
       <div class="flex items-center gap-3 px-4 py-3.5 border-b border-hairline">
-        <svg class="w-4 h-4 text-dim shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" /></svg>
-        <input id="cmdInput" type="text" oninput="renderCommands()" placeholder="Jump to section, search Space Memory, or run action..." class="flex-1 bg-transparent text-sm focus:outline-none" />
+        <svg class="w-4 h-4 text-dim shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+        <input id="cmdInput" type="text" oninput="renderCommands()"
+          placeholder="Jump to section, search Space Memory, or run action..."
+          class="flex-1 bg-transparent text-sm focus:outline-none" />
         <span class="text-[10px] font-mono px-2 py-0.5 rounded glass-elevated text-dim">ESC</span>
       </div>
       <div id="cmdList" class="p-2 max-h-80 overflow-y-auto space-y-1"></div>
@@ -1161,14 +1384,20 @@
   <!-- =========================================================
        TABBED DOWNLOAD / EARLY ACCESS MODAL
        ========================================================= -->
-  <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md" onclick="if(event.target===this) closeModal('downloadModal')">
+  <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+    onclick="if(event.target===this) closeModal('downloadModal')">
     <div class="w-full max-w-md glass-surface rounded-3xl p-6 relative">
-      <button onclick="closeModal('downloadModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full glass-elevated flex items-center justify-center text-xs hover:text-indigo-400" aria-label="Close">✕</button>
+      <button onclick="closeModal('downloadModal')"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full glass-elevated flex items-center justify-center text-xs hover:text-indigo-400"
+        aria-label="Close">✕</button>
       <h3 class="font-display font-bold text-lg mb-4">Get Arc v1.0</h3>
       <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl glass-elevated text-xs font-mono mb-5">
-        <button onclick="switchDownloadTab('web')" id="tab-web" class="py-1.5 rounded-lg bg-[#6366F1] text-white">Web</button>
-        <button onclick="switchDownloadTab('desktop')" id="tab-desktop" class="py-1.5 rounded-lg text-muted">Desktop</button>
-        <button onclick="switchDownloadTab('android')" id="tab-android" class="py-1.5 rounded-lg text-muted">Android</button>
+        <button onclick="switchDownloadTab('web')" id="tab-web"
+          class="py-1.5 rounded-lg bg-[#6366F1] text-white">Web</button>
+        <button onclick="switchDownloadTab('desktop')" id="tab-desktop"
+          class="py-1.5 rounded-lg text-muted">Desktop</button>
+        <button onclick="switchDownloadTab('android')" id="tab-android"
+          class="py-1.5 rounded-lg text-muted">Android</button>
       </div>
       <div id="downloadTabBody" class="space-y-4"></div>
     </div>
@@ -1177,13 +1406,19 @@
   <!-- =========================================================
        TABBED LEGAL & SAFETY MODAL
        ========================================================= -->
-  <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md" onclick="if(event.target===this) closeModal('legalModal')">
+  <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+    onclick="if(event.target===this) closeModal('legalModal')">
     <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto glass-surface rounded-3xl p-6 sm:p-8 relative">
-      <button onclick="closeModal('legalModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full glass-elevated flex items-center justify-center text-xs hover:text-indigo-400" aria-label="Close">✕</button>
+      <button onclick="closeModal('legalModal')"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full glass-elevated flex items-center justify-center text-xs hover:text-indigo-400"
+        aria-label="Close">✕</button>
       <div class="flex gap-2 mb-6 text-xs font-mono">
-        <button onclick="openLegalModal('privacy')" id="leg-privacy" class="px-3 py-1.5 rounded-xl glass-elevated">Privacy</button>
-        <button onclick="openLegalModal('terms')" id="leg-terms" class="px-3 py-1.5 rounded-xl glass-elevated">Terms</button>
-        <button onclick="openLegalModal('delete')" id="leg-delete" class="px-3 py-1.5 rounded-xl glass-elevated">Delete Account</button>
+        <button onclick="openLegalModal('privacy')" id="leg-privacy"
+          class="px-3 py-1.5 rounded-xl glass-elevated">Privacy</button>
+        <button onclick="openLegalModal('terms')" id="leg-terms"
+          class="px-3 py-1.5 rounded-xl glass-elevated">Terms</button>
+        <button onclick="openLegalModal('delete')" id="leg-delete" class="px-3 py-1.5 rounded-xl glass-elevated">Delete
+          Account</button>
       </div>
       <div id="legalModalBody" class="space-y-4 text-sm leading-relaxed"></div>
     </div>
@@ -1196,7 +1431,7 @@
     /* ---------------------------------------------------------
        1. SILENT HAPTIC STUB (AUDIO REMOVED)
        --------------------------------------------------------- */
-    function playSound() {}
+    function playSound() { }
 
     /* ---------------------------------------------------------
        2. THEME, REDUCE MOTION, SCROLL BEAM & TOAST
@@ -1502,16 +1737,15 @@
                 <span class="text-[9px] font-mono text-dim">${m.time}</span>
               </div>
               <p class="text-muted leading-snug">${m.text}</p>
-              ${
-                m.rx.length
-                  ? `<div class="flex gap-1.5 mt-1.5">${m.rx
-                      .map(
-                        ([emoji, count]) =>
-                          `<button onclick="bumpReaction(this)" class="px-2 py-0.5 rounded-full bg-indigo-500/15 hover:bg-indigo-500/30 text-[10px] font-mono transition-transform active:scale-90">${emoji} <span>${count}</span></button>`
-                      )
-                      .join('')}</div>`
-                  : ''
-              }
+              ${m.rx.length
+              ? `<div class="flex gap-1.5 mt-1.5">${m.rx
+                .map(
+                  ([emoji, count]) =>
+                    `<button onclick="bumpReaction(this)" class="px-2 py-0.5 rounded-full bg-indigo-500/15 hover:bg-indigo-500/30 text-[10px] font-mono transition-transform active:scale-90">${emoji} <span>${count}</span></button>`
+                )
+                .join('')}</div>`
+              : ''
+            }
             </div>
           </div>
         `
@@ -1774,11 +2008,10 @@
       document.getElementById('personalityPills').innerHTML = Object.keys(personalities)
         .map(
           (p) => `
-          <button onclick="selectPersona('${p}')" class="px-3 py-1 rounded-full text-[11px] font-mono transition-all ${
-            p === activePersona
+          <button onclick="selectPersona('${p}')" class="px-3 py-1 rounded-full text-[11px] font-mono transition-all ${p === activePersona
               ? 'bg-[#6366F1] text-white shadow-[0_0_16px_rgba(99,102,241,0.5)]'
               : 'glass-elevated text-muted hover:text-cyan-400'
-          }">${p}</button>
+            }">${p}</button>
         `
         )
         .join('');
@@ -1821,7 +2054,7 @@
 
     const baseCommands = [
       { label: 'Launch Arc Web (arc-delta-ten.vercel.app)', tag: 'Web', action: () => window.open('https://arc-delta-ten.vercel.app', '_blank', 'noopener,noreferrer') },
-      { label: 'Download Arc for Windows (.exe)', tag: 'Desktop', action: () => { const a = document.createElement('a'); a.href = './downloads/ARC-Setup-1.0.0.exe'; a.download = 'ARC-Setup-1.0.0.exe'; a.click(); showToast('Downloading ARC-Setup-1.0.0.exe...'); } },
+      { label: 'Download Arc for Windows (.exe)', tag: 'Desktop', action: () => { const a = document.createElement('a'); a.href = './downloads/ARC-Setup.exe'; a.download = 'ARC-Setup.exe'; a.click(); showToast('Downloading ARC-Setup.exe...'); } },
       { label: 'Download Arc for Android (.apk)', tag: 'Android', action: () => { const a = document.createElement('a'); a.href = './downloads/ARC.apk'; a.download = 'ARC.apk'; a.click(); showToast('Downloading ARC.apk...'); } },
       { label: 'Jump to Experience & Playable Stage', tag: 'Section', action: () => { location.hash = '#experience'; } },
       { label: 'Jump to Feel the Craft Playground', tag: 'Section', action: () => { location.hash = '#craft'; } },
@@ -1865,15 +2098,15 @@
       if (activeCmdIdx >= filtered.length) activeCmdIdx = Math.max(0, filtered.length - 1);
       document.getElementById('cmdList').innerHTML = filtered.length
         ? filtered
-            .map(
-              (c, i) => `
+          .map(
+            (c, i) => `
               <button onclick="runCommand(${i})" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs transition-colors ${i === activeCmdIdx ? 'bg-indigo-500/20 text-indigo-300' : 'hover:bg-indigo-500/15'}">
                 <span class="font-medium">${c.label}</span>
                 <span class="text-[10px] font-mono text-cyan-400">${c.tag}</span>
               </button>
             `
-            )
-            .join('')
+          )
+          .join('')
         : `<p class="text-xs text-dim text-center py-6 font-mono">No matching commands</p>`;
     }
 
@@ -1948,26 +2181,17 @@
         `;
       } else if (tab === 'desktop') {
         body.innerHTML = `
-          <p class="text-xs text-muted leading-relaxed">Native desktop app—instant startup, Pure Black frame, and global <span class="font-mono">⌘K</span> search.</p>
-          <div class="space-y-2">
-            <a href="./downloads/ARC-Setup-1.0.0.exe" download="ARC-Setup-1.0.0.exe" onclick="playSound('chime'); showToast('Downloading ARC-Setup-1.0.0.exe...')" class="w-full px-4 py-2.5 rounded-xl bg-[#6366F1]/15 border border-indigo-400/40 hover:border-indigo-400 text-xs font-medium flex justify-between items-center transition-colors"><span>Windows Installer (.exe)</span><span class="font-mono text-indigo-400">v1.0.0 ↓</span></a>
-            <button disabled class="w-full px-4 py-2.5 rounded-xl glass-elevated opacity-50 cursor-not-allowed text-xs font-medium flex justify-between"><span>macOS (.dmg)</span><span class="font-mono text-dim">Coming soon</span></button>
-            <button disabled class="w-full px-4 py-2.5 rounded-xl glass-elevated opacity-50 cursor-not-allowed text-xs font-medium flex justify-between"><span>Linux (.AppImage)</span><span class="font-mono text-dim">Coming soon</span></button>
-          </div>
           <p class="text-xs text-muted leading-relaxed">Native Windows desktop app—instant startup, Pure Black frame, and global <span class="font-mono">⌘K</span> search.</p>
-          <a href="./downloads/ARC-Setup-1.0.0.exe" download="ARC-Setup-1.0.0.exe" onclick="showToast('Downloading ARC-Setup-1.0.0.exe...')" class="w-full px-4 py-3 rounded-xl bg-[#6366F1]/15 border border-indigo-400/40 hover:border-indigo-400 text-xs font-medium flex justify-between items-center transition-colors"><span>Windows Installer (.exe)</span><span class="font-mono text-indigo-400">v1.0.0 ↓</span></a>
+          <a href="./downloads/ARC-Setup.exe" download="ARC-Setup.exe" onclick="showToast('Downloading ARC-Setup.exe...')" class="w-full px-4 py-3 rounded-xl bg-[#6366F1]/15 border border-indigo-400/40 hover:border-indigo-400 text-xs font-medium flex justify-between items-center transition-colors"><span>Windows Installer (.exe)</span><span class="font-mono text-indigo-400">v1.0.0 ↓</span></a>
         `;
       } else {
         body.innerHTML = `
-          <p class="text-xs text-muted leading-relaxed">Join our Google Play 14-day Closed Beta with your Gmail, or grab the direct signed beta APK.</p>
-          <form onsubmit="submitAndroidBeta(event)" class="space-y-2.5">
           <p class="text-xs text-muted leading-relaxed">Install the direct Android APK right away, or request a Google Play Closed Beta invite with your Gmail.</p>
           <a href="./downloads/ARC.apk" download="ARC.apk" onclick="showToast('Downloading ARC.apk...')" class="w-full px-4 py-3 rounded-xl bg-cyan-500/15 border border-cyan-400/40 hover:border-cyan-400 text-xs font-medium flex justify-between items-center transition-colors"><span>Download Android APK (ARC.apk)</span><span class="font-mono text-cyan-400">6.1 MB ↓</span></a>
           <form onsubmit="submitAndroidBeta(event)" class="space-y-2.5 pt-1">
             <input id="betaEmail" type="email" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl text-xs glass-elevated focus:outline-none focus:ring-1 focus:ring-cyan-400" />
             <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6366F1] hover:opacity-90">Request Play Closed Beta Invite</button>
           </form>
-          <button onclick="playSound('click'); showToast('Downloading Arc-v1.0-beta.apk...')" class="w-full py-2.5 rounded-xl text-xs font-medium glass-elevated hover:border-cyan-400/50">Download Direct Beta .APK</button>
         `;
       }
     }
@@ -2056,4 +2280,5 @@
     });
   </script>
 </body>
+
 </html>
